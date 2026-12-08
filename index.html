@@ -46,10 +46,20 @@
 
     <div class="card">
       <div class="form-box">
-        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSe9OtaOIOSoqj6AEyCtoiUF5IcjnaWeAmgQ7j3e89bjrlsluw/viewform?embedded=true" width="100%" height="780" frameborder="0" marginheight="0" marginwidth="0" style="border:0;display:block;">लोड हो रहा है...</iframe>
+        <iframe id="cbFormFrame" src="https://docs.google.com/forms/d/e/1FAIpQLSe9OtaOIOSoqj6AEyCtoiUF5IcjnaWeAmgQ7j3e89bjrlsluw/viewform?embedded=true" width="100%" height="780" frameborder="0" marginheight="0" marginwidth="0" style="border:0;display:block;">लोड हो रहा है...</iframe>
       </div>
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe9OtaOIOSoqj6AEyCtoiUF5IcjnaWeAmgQ7j3e89bjrlsluw/viewform" target="_blank" rel="noopener">यदि फॉर्म न दिखे तो यहाँ क्लिक करें</a>
-      <a class="btn btn-alt" href="https://tinyurl.com/Get-your-Booking" target="_blank" rel="noopener">⚡ तुरंत ₹99 ऑनलाइन स्लॉट बुक करें</a>
+      <button type="button" id="shareWaBtn" class="btn" onclick="shareOnWhatsApp()" style="width:100%;border:none;cursor:pointer;background:#16A34A;">🎁 WhatsApp पर दोस्तों को शेयर करें</button>
+      <button type="button" onclick="toggleRefFetch()" style="width:100%;margin-top:8px;padding:9px 12px;border-radius:10px;border:1.5px solid #D97706;background:#FFFBEB;color:#78350F;font-weight:700;font-size:13px;cursor:pointer;">🔗 अपना Personal Referral Link ऑटो-फ़ेच करें</button>
+      <div id="refFetchBox" style="display:none;margin-top:10px;padding:12px;background:#F9FAFB;border:1.5px solid #D97706;border-radius:12px;text-align:left;">
+        <div style="font-size:12px;font-weight:700;color:#78350F;margin-bottom:6px;">अपना बुकिंग वाला मोबाइल नंबर और Token नंबर डालें:</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <input type="tel" id="rfMob" maxlength="10" placeholder="मोबाइल (10 अंक)" style="flex:1.4;min-width:120px;padding:9px;border:1.5px solid #D97706;border-radius:8px;font-size:14px;">
+          <input type="tel" id="rfTok" maxlength="8" placeholder="Token# (जैसे 4)" style="flex:1;min-width:95px;padding:9px;border:1.5px solid #D97706;border-radius:8px;font-size:14px;">
+          <button type="button" id="rfBtn" onclick="fetchMyRef()" style="padding:9px 14px;border:none;border-radius:8px;background:#78350F;color:#fff;font-weight:800;font-size:13px;cursor:pointer;">चेक करें</button>
+        </div>
+        <div id="rfMsg" style="margin-top:8px;font-size:12px;font-weight:700;"></div>
+      </div>
+      <a id="paidSlotBtn" class="btn btn-alt" href="https://tinyurl.com/Get-your-Booking" target="_blank" rel="noopener">⚡ तुरंत ₹99 ऑनलाइन स्लॉट बुक करें</a>
       <div class="note">100% सुरक्षित एवं गोपनीय आयुर्वेदिक परामर्श • हमारे विशेषज्ञ खुद कॉल करेंगे</div>
     </div>
   </div>
@@ -62,6 +72,53 @@
       pv.addEventListener('play', function() { pb.style.display = 'none'; });
       pv.addEventListener('pause', function() { if (pv.currentTime === 0 || pv.ended) pb.style.display = 'block'; });
       pv.addEventListener('ended', function() { pb.style.display = 'block'; });
+    }
+    var WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzvZ8AAl0F3hNA_mp7XEo-2r7y6zMcUJQgPAaIWhIe7S-yTTqZ3P4rWpd-syG6oybkx/exec";
+    var BASE_SHARE_URL = "https://mediconnectpulse.github.io/RMP-TOOL/";
+    var urlParams = new URLSearchParams(window.location.search);
+    var activeRefCode = (urlParams.get("r") || "").trim();
+    if (activeRefCode) {
+      var psb = document.getElementById("paidSlotBtn");
+      if (psb) psb.href = "https://tinyurl.com/Get-your-Booking?r=" + encodeURIComponent(activeRefCode);
+      var cbf = document.getElementById("cbFormFrame");
+      if (cbf) cbf.src = "https://docs.google.com/forms/d/e/1FAIpQLSe9OtaOIOSoqj6AEyCtoiUF5IcjnaWeAmgQ7j3e89bjrlsluw/viewform?embedded=true&entry.302002637=" + encodeURIComponent(activeRefCode);
+    }
+    function toggleRefFetch() {
+      var b = document.getElementById("refFetchBox");
+      if (b) b.style.display = (b.style.display === "none") ? "block" : "none";
+    }
+    function fetchMyRef() {
+      var mob = (document.getElementById("rfMob").value || "").replace(/[^0-9]/g, "");
+      var tok = (document.getElementById("rfTok").value || "").replace(/[^0-9]/g, "");
+      var msg = document.getElementById("rfMsg");
+      var btn = document.getElementById("rfBtn");
+      if (mob.length !== 10) { msg.style.color = "#DC2626"; msg.innerText = "कृपया सही 10 अंकों का मोबाइल नंबर डालें।"; return; }
+      if (!tok) { msg.style.color = "#DC2626"; msg.innerText = "कृपया अपना Token नंबर भी डालें।"; return; }
+      btn.disabled = true; btn.innerText = "जाँच..."; msg.innerText = "";
+      fetch(WEB_APP_URL + "?api=ref&mob=" + encodeURIComponent(mob) + "&tok=" + encodeURIComponent(tok))
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          btn.disabled = false; btn.innerText = "चेक करें";
+          if (!d || d.status !== "CONFIRMED") {
+            msg.style.color = "#92400E";
+            msg.innerText = (d && d.message) ? d.message : "बुकिंग कन्फ़र्म नहीं मिली।";
+            return;
+          }
+          activeRefCode = d.myCode || "";
+          msg.style.color = "#15803D";
+          msg.innerHTML = "✅ नमस्ते " + (d.name || "") + " जी! आपका Personal Link तैयार है (Paid रेफरल: " + (d.count1 || 0) + "/" + (d.req1 || 3) + ") — अब ऊपर हरा शेयर बटन दबाएं!";
+          var sb = document.getElementById("shareWaBtn");
+          if (sb) sb.innerText = "🎁 अपना Personal Link (" + activeRefCode + ") WhatsApp पर शेयर करें";
+        })
+        .catch(function() {
+          btn.disabled = false; btn.innerText = "चेक करें";
+          msg.style.color = "#DC2626"; msg.innerText = "नेटवर्क त्रुटि — कृपया दोबारा प्रयास करें।";
+        });
+    }
+    function shareOnWhatsApp() {
+      var link = BASE_SHARE_URL + (activeRefCode ? ("?r=" + encodeURIComponent(activeRefCode)) : "");
+      var txt = "🌿 *आर.एम.पी. वेलनेस — Free आयुर्वेदिक एक्सपर्ट कॉल-बैक*\nजोड़ों का दर्द, गैस/कब्ज़, साँस/दमा, बवासीर या मोटापे के लिए घर बैठे सही मार्गदर्शन पाएं।\n\n👉 नीचे लिंक पर 1 मिनट में Free कॉल-बैक फॉर्म भरें:\n" + link;
+      window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener,noreferrer");
     }
   </script>
 </body>
