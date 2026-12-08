@@ -62,7 +62,7 @@
       </div>
       <div class="btn-group">
         <button type="button" id="shareWaBtn" class="btn btn-wa" onclick="shareOnWhatsApp()">🎁 WhatsApp पर दोस्तों को शेयर करें</button>
-        <button type="button" class="btn btn-ref" onclick="toggleRefFetch()">🔗 अपना Personal Referral Link ऑटो-फ़ेच करें</button>
+        <button type="button" class="btn btn-ref" onclick="toggleRefFetch()">🎁 रेफरल से कमाएं / अपना शेयर लिंक निकालें</button>
         <div id="refFetchBox" style="display:none;padding:12px;background:#F9FAFB;border:1.5px solid #D97706;border-radius:12px;text-align:left;">
           <div style="font-size:12px;font-weight:700;color:#78350F;margin-bottom:6px;">अपना बुकिंग वाला मोबाइल नंबर और Token नंबर डालें:</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -91,6 +91,12 @@
     var BASE_SHARE_URL = "https://mediconnectpulse.github.io/RMP-TOOL/";
     var urlParams = new URLSearchParams(window.location.search);
     var activeRefCode = (urlParams.get("r") || "").trim();
+    var myOwnRefCode = "";
+    try { myOwnRefCode = (localStorage.getItem("rmp_my_ref") || "").trim(); } catch(e) {}
+    if (myOwnRefCode) {
+      var sbInit = document.getElementById("shareWaBtn");
+      if (sbInit) sbInit.innerText = "🎁 अपना Personal Link (" + myOwnRefCode + ") WhatsApp पर शेयर करें";
+    }
     if (activeRefCode) {
       var psb = document.getElementById("paidSlotBtn");
       if (psb) psb.href = "https://tinyurl.com/Get-your-Booking?r=" + encodeURIComponent(activeRefCode);
@@ -119,6 +125,8 @@
             return;
           }
           activeRefCode = d.myCode || "";
+          myOwnRefCode = d.myCode || "";
+          try { if (myOwnRefCode) localStorage.setItem("rmp_my_ref", myOwnRefCode); } catch(e) {}
           msg.style.color = "#15803D";
           msg.innerHTML = "✅ नमस्ते " + (d.name || "") + " जी! आपका Personal Link तैयार है (Paid रेफरल: " + (d.count1 || 0) + "/" + (d.req1 || 3) + ") — अब ऊपर हरा शेयर बटन दबाएं!";
           var sb = document.getElementById("shareWaBtn");
@@ -130,7 +138,8 @@
         });
     }
     function shareOnWhatsApp() {
-      var link = BASE_SHARE_URL + (activeRefCode ? ("?r=" + encodeURIComponent(activeRefCode)) : "");
+      var codeToShare = myOwnRefCode || activeRefCode;
+      var link = BASE_SHARE_URL + (codeToShare ? ("?r=" + encodeURIComponent(codeToShare)) : "");
       var txt = "🌿 *आर.एम.पी. वेलनेस — Free आयुर्वेदिक एक्सपर्ट कॉल-बैक*\nजोड़ों का दर्द, गैस/कब्ज़, साँस/दमा, बवासीर या मोटापे के लिए घर बैठे सही मार्गदर्शन पाएं।\n\n👉 नीचे लिंक पर 1 मिनट में Free कॉल-बैक फॉर्म भरें:\n" + link;
       window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener,noreferrer");
     }
