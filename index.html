@@ -62,17 +62,19 @@
       </div>
       <div class="btn-group">
         <button type="button" id="shareWaBtn" class="btn btn-wa" onclick="shareOnWhatsApp()">🎁 WhatsApp पर दोस्तों को शेयर करें</button>
-        <button type="button" class="btn btn-ref" onclick="toggleRefFetch()">🎁 रेफरल से कमाएं / अपना शेयर लिंक निकालें</button>
-        <div id="refFetchBox" style="display:none;padding:12px;background:#F9FAFB;border:1.5px solid #D97706;border-radius:12px;text-align:left;">
-          <div style="font-size:12px;font-weight:700;color:#78350F;margin-bottom:6px;">अपना बुकिंग वाला मोबाइल नंबर और Token नंबर डालें:</div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input type="tel" id="rfMob" maxlength="10" placeholder="मोबाइल (10 अंक)" style="flex:1.4;min-width:120px;padding:10px;border:1.5px solid #D97706;border-radius:8px;font-size:14px;">
-            <input type="tel" id="rfTok" maxlength="8" placeholder="Token# (जैसे 4)" style="flex:1;min-width:95px;padding:10px;border:1.5px solid #D97706;border-radius:8px;font-size:14px;">
-            <button type="button" id="rfBtn" onclick="fetchMyRef()" style="padding:10px 16px;min-height:42px;border:none;border-radius:8px;background:#78350F;color:#fff;font-weight:800;font-size:13px;cursor:pointer;">चेक करें</button>
-          </div>
-          <div id="rfMsg" style="margin-top:8px;font-size:12px;font-weight:700;"></div>
-        </div>
         <a id="paidSlotBtn" class="btn btn-alt" href="https://tinyurl.com/Get-your-Booking" target="_blank" rel="noopener">⚡ तुरंत ₹99 ऑनलाइन स्लॉट बुक करें</a>
+      </div>
+      <div style="text-align:center;margin-top:12px;">
+        <button type="button" onclick="toggleRefFetch()" style="background:none;border:none;color:#78350F;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px 10px;">🔗 पहले से Paid मरीज़ हैं? अपना Referral Link पाएं</button>
+      </div>
+      <div id="refFetchBox" style="display:none;margin-top:10px;padding:12px;background:#F9FAFB;border:1.5px solid #D97706;border-radius:12px;text-align:left;">
+        <div style="font-size:12px;font-weight:700;color:#78350F;margin-bottom:6px;">अपना बुकिंग वाला मोबाइल नंबर और Token नंबर डालें:</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input type="tel" id="rfMob" maxlength="10" placeholder="मोबाइल (10 अंक)" style="flex:1.4;min-width:120px;padding:10px;border:1.5px solid #D97706;border-radius:8px;font-size:14px;">
+          <input type="tel" id="rfTok" maxlength="8" placeholder="Token# (जैसे 4)" style="flex:1;min-width:95px;padding:10px;border:1.5px solid #D97706;border-radius:8px;font-size:14px;">
+          <button type="button" id="rfBtn" onclick="fetchMyRef()" style="padding:10px 16px;min-height:42px;border:none;border-radius:8px;background:#78350F;color:#fff;font-weight:800;font-size:13px;cursor:pointer;">चेक करें</button>
+        </div>
+        <div id="rfMsg" style="margin-top:8px;font-size:12px;font-weight:700;"></div>
       </div>
       <div class="note">100% सुरक्षित एवं गोपनीय आयुर्वेदिक परामर्श • हमारे विशेषज्ञ खुद कॉल करेंगे</div>
     </div>
