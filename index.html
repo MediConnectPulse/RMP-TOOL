@@ -73,14 +73,14 @@
           <div class="ty-step">2. विशेषज्ञ समीक्षा</div>
           <div class="ty-step">3. स्लॉट में कॉल</div>
         </div>
-        <a id="tyPaidBtn" href="https://script.google.com/macros/s/AKfycbzvZ8AAl0F3hNA_mp7XEo-2r7y6zMcUJQgPAaIWhIe7S-yTTqZ3P4rWpd-syG6oybkx/exec" style="display:inline-block;margin-top:10px;padding:8px 14px;background:#D97706;color:#fff;border-radius:8px;font-size:12px;font-weight:800;text-decoration:none;">⚡ इंतज़ार नहीं करना चाहते? ₹99 में तुरंत स्लॉट बुक करें</a>
+        <a id="tyPaidBtn" href="https://superprofile.bio/ittzme1005" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:10px;padding:8px 14px;background:#D97706;color:#fff;border-radius:8px;font-size:12px;font-weight:800;text-decoration:none;">🌿 आयुर्वेदिक प्रोडक्ट्स खरीदें (Buy Ayurvedic Products)</a>
       </div>
       <div class="form-box">
         <iframe id="cbFormFrame" src="https://docs.google.com/forms/d/e/1FAIpQLSe9OtaOIOSoqj6AEyCtoiUF5IcjnaWeAmgQ7j3e89bjrlsluw/viewform?embedded=true" width="100%" height="780" frameborder="0" marginheight="0" marginwidth="0" style="border:0;display:block;" onload="onFormFrameLoad()">लोड हो रहा है...</iframe>
       </div>
       <div class="btn-group">
         <a id="shareWaBtn" class="btn btn-wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer" onclick="syncWaHref(this)">🎁 WhatsApp पर दोस्तों को शेयर करें</a>
-        <a id="paidSlotBtn" class="btn btn-alt" href="https://script.google.com/macros/s/AKfycbzvZ8AAl0F3hNA_mp7XEo-2r7y6zMcUJQgPAaIWhIe7S-yTTqZ3P4rWpd-syG6oybkx/exec">⚡ तुरंत ₹99 ऑनलाइन स्लॉट बुक करें</a>
+        <a id="paidSlotBtn" class="btn btn-alt" href="https://superprofile.bio/ittzme1005" target="_blank" rel="noopener noreferrer">🛒 Buy Ayurvedic Products (आयुर्वेदिक प्रोडक्ट्स खरीदें)</a>
       </div>
       <div style="text-align:center;margin-top:12px;">
         <button type="button" onclick="toggleRefFetch()" style="background:none;border:none;color:#78350F;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px 10px;">🔗 पहले से Paid मरीज़ हैं? अपना Referral Link पाएं</button>
@@ -142,12 +142,8 @@
       if (sbInit) sbInit.innerText = "🎁 अपना Personal Link (" + myOwnRefCode + ") WhatsApp पर शेयर करें";
     }
     if (activeRefCode) {
-      var psb = document.getElementById("paidSlotBtn");
-      if (psb) psb.href = WEB_APP_URL + "?r=" + encodeURIComponent(activeRefCode);
       var cbf = document.getElementById("cbFormFrame");
       if (cbf) cbf.src = "https://docs.google.com/forms/d/e/1FAIpQLSe9OtaOIOSoqj6AEyCtoiUF5IcjnaWeAmgQ7j3e89bjrlsluw/viewform?embedded=true&entry.302002637=" + encodeURIComponent(activeRefCode);
-      var tpb = document.getElementById("tyPaidBtn");
-      if (tpb) tpb.href = WEB_APP_URL + "?r=" + encodeURIComponent(activeRefCode);
     }
     function toggleRefFetch() {
       var b = document.getElementById("refFetchBox");
