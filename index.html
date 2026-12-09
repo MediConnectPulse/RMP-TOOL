@@ -39,6 +39,13 @@
     .btn-ref { background: #FFFBEB; color: #78350F; border: 2px solid #D97706; box-shadow: 0 2px 6px rgba(217,119,6,0.12); }
     .btn-alt { background: #D97706; color: #fff; }
     .note { text-align: center; font-size: 12px; color: #6B7280; margin-top: 8px; }
+    .ty-card { display: none; background: linear-gradient(135deg, #ECFDF5, #F0FDF4); border: 2px solid #16A34A; border-radius: 14px; padding: 18px 14px; margin-bottom: 14px; text-align: center; box-shadow: 0 4px 14px rgba(22,163,74,0.12); }
+    .ty-tick { width: 48px; height: 48px; border-radius: 50%; background: #16A34A; color: #fff; font-size: 26px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+    .ty-title { font-size: 18px; font-weight: 900; color: #065F46; margin-bottom: 6px; }
+    .ty-sub { font-size: 13px; font-weight: 700; color: #166534; line-height: 1.55; margin-bottom: 12px; }
+    .ty-steps { display: flex; gap: 6px; font-size: 11px; font-weight: 800; }
+    .ty-step { flex: 1; background: #fff; color: #374151; border: 1px solid #BBF7D0; padding: 8px 4px; border-radius: 8px; }
+    .ty-step.done { background: #16A34A; color: #fff; border-color: #16A34A; }
   </style>
 </head>
 <body>
@@ -57,8 +64,18 @@
     </div>
 
     <div class="card">
+      <div id="thankYouCard" class="ty-card">
+        <div class="ty-tick">✓</div>
+        <div class="ty-title">धन्यवाद! आपका कॉल-बैक अनुरोध मिल गया है</div>
+        <div class="ty-sub">हमारे अनुभवी आयुर्वेदिक प्रोफेशनल्स आपके चुने हुए समय स्लॉट में <b>खुद आपको कॉल करेंगे</b>। कृपया अपना फ़ोन पास रखें।</div>
+        <div class="ty-steps">
+          <div class="ty-step done">1. अनुरोध मिला ✓</div>
+          <div class="ty-step">2. विशेषज्ञ समीक्षा</div>
+          <div class="ty-step">3. स्लॉट में कॉल</div>
+        </div>
+      </div>
       <div class="form-box">
-        <iframe id="cbFormFrame" src="https://docs.google.com/forms/d/e/1FAIpQLSe9OtaOIOSoqj6AEyCtoiUF5IcjnaWeAmgQ7j3e89bjrlsluw/viewform?embedded=true" width="100%" height="780" frameborder="0" marginheight="0" marginwidth="0" style="border:0;display:block;">लोड हो रहा है...</iframe>
+        <iframe id="cbFormFrame" src="https://docs.google.com/forms/d/e/1FAIpQLSe9OtaOIOSoqj6AEyCtoiUF5IcjnaWeAmgQ7j3e89bjrlsluw/viewform?embedded=true" width="100%" height="780" frameborder="0" marginheight="0" marginwidth="0" style="border:0;display:block;" onload="onFormFrameLoad()">लोड हो रहा है...</iframe>
       </div>
       <div class="btn-group">
         <button type="button" id="shareWaBtn" class="btn btn-wa" onclick="shareOnWhatsApp()">🎁 WhatsApp पर दोस्तों को शेयर करें</button>
@@ -80,6 +97,17 @@
     </div>
   </div>
   <script>
+    var formLoads = 0;
+    function onFormFrameLoad() {
+      formLoads++;
+      if (formLoads >= 2) {
+        var ty = document.getElementById("thankYouCard");
+        if (ty) {
+          ty.style.display = "block";
+          ty.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    }
     var pv = document.getElementById('promoVid');
     var pb = document.getElementById('vidPlayBtn');
     function playPromoVid() { if (pv) { pv.play(); } }
