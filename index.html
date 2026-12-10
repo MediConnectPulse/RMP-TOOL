@@ -7,9 +7,15 @@
 
   <!-- WhatsApp / Social Preview Card -->
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mediconnectpulse.github.io/RMP-TOOL/">
+  <meta property="og:site_name" content="आर.एम.पी. वेलनेस">
   <meta property="og:title" content="🌿 आर.एम.पी. वेलनेस — अनुभवी आयुर्वेदिक विशेषज्ञ से Free कॉल-बैक पाएं">
   <meta property="og:description" content="अपनी समस्या और पसंदीदा समय चुनें — हमारे विशेषज्ञ खुद कॉल करके सही मार्गदर्शन देंगे।">
   <meta property="og:image" content="https://mediconnectpulse.github.io/RMP-TOOL/poster.jpg">
+  <meta property="og:image:secure_url" content="https://mediconnectpulse.github.io/RMP-TOOL/poster.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
   <style>
@@ -186,8 +192,7 @@
     function buildWaShareUrl() {
       var codeToShare = myOwnRefCode || activeRefCode;
       var link = BASE_SHARE_URL + (codeToShare ? ("?r=" + encodeURIComponent(codeToShare)) : "");
-      var txt = "🌿 *आर.एम.पी. वेलनेस — Free आयुर्वेदिक एक्सपर्ट कॉल-बैक*\nजोड़ों का दर्द, गैस/कब्ज़, साँस/दमा, बवासीर या मोटापे के लिए घर बैठे सही मार्गदर्शन पाएं।\n\n👉 नीचे लिंक पर 1 मिनट में Free कॉल-बैक फॉर्म भरें:\n" + link;
-      return "https://wa.me/?text=" + encodeURIComponent(txt);
+      return "https://wa.me/?text=" + encodeURIComponent(link);
     }
     function syncWaHref(el) {
       var target = el || document.getElementById("shareWaBtn");
