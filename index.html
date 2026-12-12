@@ -199,22 +199,27 @@
         });
     }
     var cachedVideoFile = null;
-    var videoPreloadStarted = false;
+    var videoPreloadPromise = null;
     function preloadShareVideo() {
-      if (videoPreloadStarted || !navigator.share || !navigator.canShare) return;
-      videoPreloadStarted = true;
-      fetch("RMP_Wellness_Promo_Video.mp4")
+      if (videoPreloadPromise) return videoPreloadPromise;
+      if (!navigator.share || !navigator.canShare) return Promise.resolve(null);
+      videoPreloadPromise = fetch("RMP_Wellness_Promo_Video.mp4")
         .then(function(r) { return r.ok ? r.blob() : null; })
         .then(function(blob) {
-          if (!blob) return;
+          if (!blob) return null;
           try {
             var f = new File([blob], "RMP_Wellness_Promo_Video.mp4", { type: "video/mp4" });
-            if (navigator.canShare({ files: [f] })) cachedVideoFile = f;
+            if (navigator.canShare({ files: [f] })) {
+              cachedVideoFile = f;
+              return f;
+            }
           } catch(e) {}
+          return null;
         })
-        .catch(function() {});
+        .catch(function() { return null; });
+      return videoPreloadPromise;
     }
-    setTimeout(preloadShareVideo, 2000);
+    preloadShareVideo();
 
     function getShareLink() {
       var codeToShare = myOwnRefCode || activeRefCode;
@@ -241,6 +246,28 @@
           title: "आर.एम.पी. वेलनेस — Free आयुर्वेदिक एक्सपर्ट कॉल-बैक",
           text: shareText
         }).catch(function(err) {
+          if (err && err.name === "AbortError") return;
+          window.open(buildWaShareUrl(), "_blank", "noopener,noreferrer");
+        });
+        return false;
+      }
+      if (navigator.share && navigator.canShare) {
+        if (e) e.preventDefault();
+        var btn = el || document.getElementById("shareWaBtn");
+        var origTxt = btn ? btn.innerText : "";
+        if (btn) btn.innerText = "⏳ वीडियो तैयार हो रहा है...";
+        preloadShareVideo().then(function(f) {
+          if (btn && origTxt) btn.innerText = origTxt;
+          if (f) {
+            return navigator.share({
+              files: [f],
+              title: "आर.एम.पी. वेलनेस — Free आयुर्वेदिक एक्सपर्ट कॉल-बैक",
+              text: shareText
+            });
+          }
+          window.open(buildWaShareUrl(), "_blank", "noopener,noreferrer");
+        }).catch(function(err) {
+          if (btn && origTxt) btn.innerText = origTxt;
           if (err && err.name === "AbortError") return;
           window.open(buildWaShareUrl(), "_blank", "noopener,noreferrer");
         });
