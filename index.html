@@ -134,7 +134,17 @@
     fetch(WEB_APP_URL + "?api=config")
       .then(function(r) { return r.json(); })
       .then(function(d) {
-        if (d && d.posterUrl && pv) pv.poster = d.posterUrl;
+        if (!d) return;
+        if (d.posterUrl && pv) pv.poster = d.posterUrl;
+        var pUrl = (d.paidUrl || "").trim();
+        var pFee = (d.paidFee || "").trim();
+        var pLbl = (d.paidLabel || "").trim() || (pFee ? ("🩺 ₹" + pFee + " — 7-Day Care Plan + 1-on-1 Call & Rx Slip") : "");
+        ["paidSlotBtn", "tyPaidBtn"].forEach(function(id) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          if (pUrl) el.href = pUrl;
+          if (pLbl) el.textContent = pLbl;
+        });
       })
       .catch(function() {});
     var BASE_SHARE_URL = "https://mediconnectpulse.github.io/RMP-TOOL/";
