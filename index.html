@@ -33,7 +33,6 @@
     .hdr p { margin: 0; font-size: 13px; color: #374151; }
     .vid { width: 100%; border-radius: 12px; background: #000; display: block; max-height: 420px; }
     .vid-wrap { position: relative; border-radius: 12px; overflow: hidden; background: #000; }
-    .vid-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(6, 78, 59, 0.82); color: #FACC15; border: 2px solid #FACC15; border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.35); }
     .form-box { background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid #E5E7EB; }
     .btn-group { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
     .btn {
@@ -70,7 +69,6 @@
         <video id="promoVid" class="vid" controls playsinline preload="metadata" poster="poster.jpg" onclick="togglePromoVid()">
           <source src="RMP_Wellness_Promo_Video.mp4" type="video/mp4">
         </video>
-        <button id="vidPlayBtn" type="button" class="vid-play" onclick="playPromoVid()">▶ वीडियो देखें</button>
       </div>
     </div>
 
@@ -122,14 +120,7 @@
       }
     }
     var pv = document.getElementById('promoVid');
-    var pb = document.getElementById('vidPlayBtn');
-    function playPromoVid() { if (pv) { pv.play(); } }
     function togglePromoVid() { if (pv && pv.paused) { pv.play(); } }
-    if (pv && pb) {
-      pv.addEventListener('play', function() { pb.style.display = 'none'; });
-      pv.addEventListener('pause', function() { if (pv.currentTime === 0 || pv.ended) pb.style.display = 'block'; });
-      pv.addEventListener('ended', function() { pb.style.display = 'block'; });
-    }
     var WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzvZ8AAl0F3hNA_mp7XEo-2r7y6zMcUJQgPAaIWhIe7S-yTTqZ3P4rWpd-syG6oybkx/exec";
     fetch(WEB_APP_URL + "?api=config")
       .then(function(r) { return r.json(); })
