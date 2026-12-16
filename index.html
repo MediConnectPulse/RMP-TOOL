@@ -1,292 +1,1403 @@
-﻿<!DOCTYPE html>
-<html lang="hi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>आर.एम.पी. वेलनेस — Free आयुर्वेदिक एक्सपर्ट कॉल-बैक</title>
+&lt;!DOCTYPE html&gt;
+
+&lt;html lang=&quot;hi&quot;&gt;
+
+&lt;head&gt;
+
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+
+  &lt;title&gt;आर.एम.पी. वेलनेस — Free आयुर्वेदिक एक्सपर्ट कॉल-बैक&lt;/title&gt;
 
 
-  <!-- WhatsApp / Social Preview Card -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://mediconnectpulse.github.io/RMP-TOOL/">
-  <meta property="og:site_name" content="आर.एम.पी. वेलनेस">
-  <meta property="og:title" content="🌿 आर.एम.पी. वेलनेस — अनुभवी आयुर्वेदिक विशेषज्ञ से Free कॉल-बैक पाएं">
-  <meta property="og:description" content="अपनी समस्या और पसंदीदा समय चुनें — हमारे विशेषज्ञ खुद कॉल करके सही मार्गदर्शन देंगे।">
-  <meta property="og:image" content="https://mediconnectpulse.github.io/RMP-TOOL/poster.jpg">
-  <meta property="og:image:secure_url" content="https://mediconnectpulse.github.io/RMP-TOOL/poster.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:video" content="https://mediconnectpulse.github.io/RMP-TOOL/RMP_Wellness_Promo_Video.mp4">
-  <meta property="og:video:secure_url" content="https://mediconnectpulse.github.io/RMP-TOOL/RMP_Wellness_Promo_Video.mp4">
-  <meta property="og:video:type" content="video/mp4">
-  <meta name="twitter:card" content="summary_large_image">
+
+  &lt;!-- WhatsApp / Social Preview Card --&gt;
+
+  &lt;meta property=&quot;og:type&quot; content=&quot;website&quot;&gt;
+
+  &lt;meta property=&quot;og:url&quot; content=&quot;https://mediconnectpulse.github.io/RMP-TOOL/&quot;&gt;
+
+  &lt;meta property=&quot;og:site_name&quot; content=&quot;आर.एम.पी. वेलनेस&quot;&gt;
+
+  &lt;meta property=&quot;og:title&quot; content=&quot;🌿 आर.एम.पी. वेलनेस — अनुभवी आयुर्वेदिक विशेषज्ञ से Free कॉल-बैक पाएं&quot;&gt;
+
+  &lt;meta property=&quot;og:description&quot; content=&quot;अपनी समस्या और पसंदीदा समय चुनें — हमारे विशेषज्ञ खुद कॉल करके सही मार्गदर्शन देंगे।&quot;&gt;
+
+  &lt;meta property=&quot;og:image&quot; content=&quot;https://mediconnectpulse.github.io/RMP-TOOL/poster.jpg&quot;&gt;
+
+  &lt;meta property=&quot;og:image:secure_url&quot; content=&quot;https://mediconnectpulse.github.io/RMP-TOOL/poster.jpg&quot;&gt;
+
+  &lt;meta property=&quot;og:image:type&quot; content=&quot;image/jpeg&quot;&gt;
+
+  &lt;meta property=&quot;og:image:width&quot; content=&quot;1200&quot;&gt;
+
+  &lt;meta property=&quot;og:image:height&quot; content=&quot;630&quot;&gt;
+
+  &lt;meta property=&quot;og:video&quot; content=&quot;https://mediconnectpulse.github.io/RMP-TOOL/RMP_Wellness_Promo_Video.mp4&quot;&gt;
+
+  &lt;meta property=&quot;og:video:secure_url&quot; content=&quot;https://mediconnectpulse.github.io/RMP-TOOL/RMP_Wellness_Promo_Video.mp4&quot;&gt;
+
+  &lt;meta property=&quot;og:video:type&quot; content=&quot;video/mp4&quot;&gt;
+
+  &lt;meta name=&quot;twitter:card&quot; content=&quot;summary_large_image&quot;&gt;
 
 
-  <style>
+
+  &lt;style&gt;
+
     * { box-sizing: border-box; }
+
     body { margin: 0; font-family: system-ui, -apple-system, Arial, sans-serif; background: #F3F6F4; color: #064E3B; padding: 14px; }
+
     .wrap { max-width: 640px; margin: 0 auto; }
+
     .card { background: #fff; border: 2px solid #D4AF37; border-radius: 16px; padding: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); margin-bottom: 14px; }
+
     .hdr { text-align: center; margin-bottom: 12px; }
+
     .hdr h1 { margin: 4px 0; font-size: 20px; color: #064E3B; }
+
     .hdr p { margin: 0; font-size: 13px; color: #374151; }
-    .vid { width: 100%; border-radius: 12px; background: #000; display: block; max-height: 420px; }
-    .vid-wrap { position: relative; border-radius: 12px; overflow: hidden; background: #000; }
+
+
+
+    /* Moving Banner Carousel */
+
+    .banner-wrap {
+
+      position: relative;
+
+      width: 100%;
+
+      aspect-ratio: 16 / 9;
+
+      min-height: 205px;
+
+      max-height: 360px;
+
+      border-radius: 14px;
+
+      overflow: hidden;
+
+      background: #064E3B;
+
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+
+      box-shadow: 0 6px 18px rgba(6, 78, 59, 0.16);
+
+      touch-action: pan-y;
+
+      user-select: none;
+
+      -webkit-user-select: none;
+
+      cursor: grab;
+
+    }
+
+    .banner-wrap.dragging { cursor: grabbing; }
+
+    .banner-track {
+
+      display: flex;
+
+      width: 100%;
+
+      height: 100%;
+
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+
+      will-change: transform;
+
+    }
+
+    .banner-wrap.dragging .banner-track { transition: none; }
+
+    .banner-slide {
+
+      position: relative;
+
+      flex: 0 0 100%;
+
+      width: 100%;
+
+      height: 100%;
+
+      overflow: hidden;
+
+      background: #064E3B;
+
+    }
+
+    .banner-slide img {
+
+      width: 100%;
+
+      height: 100%;
+
+      object-fit: cover;
+
+      display: block;
+
+      pointer-events: none;
+
+      -webkit-user-drag: none;
+
+    }
+
+    .banner-scrim {
+
+      position: absolute;
+
+      inset: 0;
+
+      background: linear-gradient(to top, rgba(3, 34, 26, 0.93) 0%, rgba(3, 34, 26, 0.42) 48%, rgba(0, 0, 0, 0.08) 100%);
+
+      pointer-events: none;
+
+    }
+
+    .banner-top-bar {
+
+      position: absolute;
+
+      top: 10px;
+
+      left: 10px;
+
+      right: 10px;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      z-index: 3;
+
+      pointer-events: none;
+
+    }
+
+    .banner-brand-pill {
+
+      background: rgba(6, 78, 59, 0.84);
+
+      backdrop-filter: blur(6px);
+
+      color: #FACC15;
+
+      border: 1px solid rgba(250, 204, 21, 0.55);
+
+      font-size: 11px;
+
+      font-weight: 800;
+
+      padding: 4px 10px;
+
+      border-radius: 999px;
+
+      letter-spacing: 0.2px;
+
+    }
+
+    .banner-counter {
+
+      background: rgba(0, 0, 0, 0.58);
+
+      backdrop-filter: blur(6px);
+
+      color: #fff;
+
+      font-size: 11px;
+
+      font-weight: 800;
+
+      padding: 4px 9px;
+
+      border-radius: 999px;
+
+    }
+
+    .banner-caption {
+
+      position: absolute;
+
+      left: 12px;
+
+      right: 12px;
+
+      bottom: 28px;
+
+      z-index: 3;
+
+      pointer-events: none;
+
+    }
+
+    .banner-disease-tag {
+
+      display: inline-block;
+
+      background: #FACC15;
+
+      color: #064E3B;
+
+      font-size: 11px;
+
+      font-weight: 900;
+
+      padding: 3px 10px;
+
+      border-radius: 999px;
+
+      margin-bottom: 5px;
+
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+
+      max-width: 100%;
+
+      white-space: nowrap;
+
+      overflow: hidden;
+
+      text-overflow: ellipsis;
+
+    }
+
+    .banner-text {
+
+      color: #fff;
+
+      font-size: 13.5px;
+
+      font-weight: 800;
+
+      line-height: 1.35;
+
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.68);
+
+      display: -webkit-box;
+
+      -webkit-line-clamp: 2;
+
+      -webkit-box-orient: vertical;
+
+      overflow: hidden;
+
+    }
+
+    .banner-nav {
+
+      position: absolute;
+
+      top: 50%;
+
+      transform: translateY(-50%);
+
+      z-index: 4;
+
+      width: 34px;
+
+      height: 34px;
+
+      border-radius: 50%;
+
+      border: 1px solid rgba(255, 255, 255, 0.35);
+
+      background: rgba(6, 78, 59, 0.68);
+
+      backdrop-filter: blur(4px);
+
+      color: #fff;
+
+      font-size: 20px;
+
+      font-weight: 700;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      cursor: pointer;
+
+      padding: 0;
+
+      line-height: 1;
+
+      transition: background 0.15s ease, transform 0.15s ease;
+
+      -webkit-tap-highlight-color: transparent;
+
+    }
+
+    .banner-nav:hover { background: rgba(6, 78, 59, 0.92); }
+
+    .banner-nav:active { transform: translateY(-50%) scale(0.92); }
+
+    .banner-prev { left: 8px; }
+
+    .banner-next { right: 8px; }
+
+    .banner-dots {
+
+      position: absolute;
+
+      left: 0;
+
+      right: 0;
+
+      bottom: 10px;
+
+      z-index: 4;
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      gap: 6px;
+
+    }
+
+    .banner-dot {
+
+      width: 7px;
+
+      height: 7px;
+
+      border-radius: 999px;
+
+      border: none;
+
+      padding: 0;
+
+      background: rgba(255, 255, 255, 0.45);
+
+      cursor: pointer;
+
+      transition: width 0.25s ease, background 0.25s ease;
+
+    }
+
+    .banner-dot.active { width: 22px; background: #FACC15; }
+
+    .banner-progress {
+
+      position: absolute;
+
+      left: 0;
+
+      bottom: 0;
+
+      height: 3px;
+
+      width: 0%;
+
+      background: linear-gradient(90deg, #FACC15, #16A34A);
+
+      z-index: 5;
+
+      pointer-events: none;
+
+    }
+
+
+
     .form-box { background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid #E5E7EB; }
+
     .btn-group { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+
     .btn {
+
       display: flex; align-items: center; justify-content: center; gap: 8px;
+
       width: 100%; min-height: 48px; padding: 14px 18px;
+
       border-radius: 12px; border: none; text-decoration: none;
+
       font-weight: 800; font-size: 15px; line-height: 1.3; text-align: center;
+
       cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+
       box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+
       transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+
     }
+
     .btn:active { transform: scale(0.97); box-shadow: 0 1px 4px rgba(0,0,0,0.16); filter: brightness(0.94); }
+
     .btn-wa { background: #16A34A; color: #fff; }
+
     .btn-ref { background: #FFFBEB; color: #78350F; border: 2px solid #D97706; box-shadow: 0 2px 6px rgba(217,119,6,0.12); }
+
     .btn-alt { background: #D97706; color: #fff; }
+
     .note { text-align: center; font-size: 12px; color: #6B7280; margin-top: 8px; }
+
     .ty-card { display: none; background: linear-gradient(135deg, #ECFDF5, #F0FDF4); border: 2px solid #16A34A; border-radius: 14px; padding: 18px 14px; margin-bottom: 14px; text-align: center; box-shadow: 0 4px 14px rgba(22,163,74,0.12); }
+
     .ty-tick { width: 48px; height: 48px; border-radius: 50%; background: #16A34A; color: #fff; font-size: 26px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+
     .ty-title { font-size: 18px; font-weight: 900; color: #065F46; margin-bottom: 6px; }
+
     .ty-sub { font-size: 13px; font-weight: 700; color: #166534; line-height: 1.55; margin-bottom: 12px; }
+
     .ty-steps { display: flex; gap: 6px; font-size: 11px; font-weight: 800; }
+
     .ty-step { flex: 1; background: #fff; color: #374151; border: 1px solid #BBF7D0; padding: 8px 4px; border-radius: 8px; }
+
     .ty-step.done { background: #16A34A; color: #fff; border-color: #16A34A; }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <div class="card">
-      <div class="hdr">
-        <h1>🌿 आर.एम.पी. वेलनेस — Free एक्सपर्ट कॉल-बैक</h1>
-        <p>नीचे फॉर्म भरें और अपना पसंदीदा समय चुनें — हमारे विशेषज्ञ आपको कॉल करेंगे</p>
-      </div>
-      <div class="vid-wrap">
-        <video id="promoVid" class="vid" controls playsinline preload="metadata" poster="poster.jpg" onclick="togglePromoVid()">
-          <source src="RMP_Wellness_Promo_Video.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div>
+
+  &lt;/style&gt;
+
+&lt;/head&gt;
+
+&lt;body&gt;
+
+  &lt;div class=&quot;wrap&quot;&gt;
+
+    &lt;div class=&quot;card&quot;&gt;
+
+      &lt;div class=&quot;hdr&quot;&gt;
+
+        &lt;h1&gt;🌿 आर.एम.पी. वेलनेस — Free एक्सपर्ट कॉल-बैक&lt;/h1&gt;
+
+        &lt;p&gt;नीचे फॉर्म भरें और अपना पसंदीदा समय चुनें — हमारे विशेषज्ञ आपको कॉल करेंगे&lt;/p&gt;
+
+      &lt;/div&gt;
+
+      &lt;div id=&quot;heroBanner&quot; class=&quot;banner-wrap&quot; tabindex=&quot;0&quot; aria-label=&quot;आर.एम.पी. वेलनेस प्रमुख परामर्श बैनर&quot;&gt;
+
+        &lt;div class=&quot;banner-top-bar&quot;&gt;
+
+          &lt;span class=&quot;banner-brand-pill&quot;&gt;✨ 100% ऑनलाइन आयुर्वेदिक परामर्श&lt;/span&gt;
+
+          &lt;span id=&quot;bannerCounter&quot; class=&quot;banner-counter&quot;&gt;1 / 6&lt;/span&gt;
+
+        &lt;/div&gt;
+
+        &lt;div id=&quot;bannerTrack&quot; class=&quot;banner-track&quot;&gt;&lt;/div&gt;
+
+        &lt;button type=&quot;button&quot; id=&quot;bannerPrev&quot; class=&quot;banner-nav banner-prev&quot; aria-label=&quot;पिछला बैनर&quot;&gt;‹&lt;/button&gt;
+
+        &lt;button type=&quot;button&quot; id=&quot;bannerNext&quot; class=&quot;banner-nav banner-next&quot; aria-label=&quot;अगला बैनर&quot;&gt;›&lt;/button&gt;
+
+        &lt;div id=&quot;bannerDots&quot; class=&quot;banner-dots&quot;&gt;&lt;/div&gt;
+
+        &lt;div id=&quot;bannerProgress&quot; class=&quot;banner-progress&quot;&gt;&lt;/div&gt;
+
+      &lt;/div&gt;
+
+    &lt;/div&gt;
 
 
+
     <div class="card">
+
       <div id="thankYouCard" class="ty-card">
+
         <div class="ty-tick">✓</div>
+
         <div class="ty-title">धन्यवाद! आपका कॉल-बैक अनुरोध मिल गया है</div>
+
         <div class="ty-sub">हमारे अनुभवी आयुर्वेदिक प्रोफेशनल्स आपके चुने हुए समय स्लॉट में <b>खुद आपको कॉल करेंगे</b>। कृपया अपना फ़ोन पास रखें।</div>
+
         <div class="ty-steps">
+
           <div class="ty-step done">1. अनुरोध मिला ✓</div>
+
           <div class="ty-step">2. विशेषज्ञ समीक्षा</div>
+
           <div class="ty-step">3. स्लॉट में कॉल</div>
+
         </div>
+
         <a id="tyPaidBtn" href="https://superprofile.bio/vp/product-6b1983eee591150007ceeb17" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:10px;padding:8px 14px;background:#D97706;color:#fff;border-radius:8px;font-size:12px;font-weight:800;text-decoration:none;">🩺 ₹499 — 7-Day Care Plan + 1-on-1 Call &amp; Rx Slip</a>
+
       </div>
+
       <div class="form-box">
+
         <iframe id="cbFormFrame" src="https://docs.google.com/forms/d/e/1FAIpQLSe9OtaOIOSoqj6AEyCtoiUF5IcjnaWeAmgQ7j3e89bjrlsluw/viewform?embedded=true" width="100%" height="780" frameborder="0" marginheight="0" marginwidth="0" style="border:0;display:block;" onload="onFormFrameLoad()">लोड हो रहा है...</iframe>
+
       </div>
+
       <div class="btn-group">
+
         <a id="shareWaBtn" class="btn btn-wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer" onclick="return handleWaShare(event, this)">🎁 WhatsApp पर दोस्तों को शेयर करें</a>
+
         <a id="paidSlotBtn" class="btn btn-alt" href="https://superprofile.bio/vp/product-6b1983eee591150007ceeb17" target="_blank" rel="noopener noreferrer">🩺 ₹499 — 7-Day Care Plan + 1-on-1 Call &amp; Rx Slip</a>
+
       </div>
+
       <div style="text-align:center;margin-top:12px;">
+
         <button type="button" onclick="toggleRefFetch()" style="background:none;border:none;color:#78350F;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px 10px;">🔗 पहले से Paid मरीज़ हैं? अपना Referral Link पाएं</button>
+
       </div>
+
       <div id="refFetchBox" style="display:none;margin-top:10px;padding:12px;background:#F9FAFB;border:1.5px solid #D97706;border-radius:12px;text-align:left;">
+
         <div style="font-size:12px;font-weight:700;color:#78350F;margin-bottom:6px;">अपना बुकिंग वाला मोबाइल नंबर और Token नंबर डालें:</div>
+
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+
           <input type="tel" id="rfMob" maxlength="10" placeholder="मोबाइल (10 अंक)" style="flex:1.4;min-width:120px;padding:10px;border:1.5px solid #D97706;border-radius:8px;font-size:14px;">
+
           <input type="tel" id="rfTok" maxlength="8" placeholder="Token# (जैसे 4)" style="flex:1;min-width:95px;padding:10px;border:1.5px solid #D97706;border-radius:8px;font-size:14px;">
+
           <button type="button" id="rfBtn" onclick="fetchMyRef()" style="padding:10px 16px;min-height:42px;border:none;border-radius:8px;background:#78350F;color:#fff;font-weight:800;font-size:13px;cursor:pointer;">चेक करें</button>
+
         </div>
+
         <div id="rfMsg" style="margin-top:8px;font-size:12px;font-weight:700;"></div>
+
       </div>
+
       <div class="note">100% सुरक्षित एवं गोपनीय आयुर्वेदिक परामर्श • हमारे विशेषज्ञ खुद कॉल करेंगे</div>
+
     </div>
-  </div>
-  <script>
+
+  &lt;/div&gt;
+
+  &lt;script&gt;
+
     var formLoads = 0;
+
     function onFormFrameLoad() {
+
       formLoads++;
-      if (formLoads >= 2) {
-        var ty = document.getElementById("thankYouCard");
+
+      if (formLoads &gt;= 2) {
+
+        var ty = document.getElementById(&quot;thankYouCard&quot;);
+
         if (ty) {
-          ty.style.display = "block";
-          ty.scrollIntoView({ behavior: "smooth", block: "center" });
+
+          ty.style.display = &quot;block&quot;;
+
+          ty.scrollIntoView({ behavior: &quot;smooth&quot;, block: &quot;center&quot; });
+
         }
+
       }
+
     }
-    var pv = document.getElementById('promoVid');
-    function togglePromoVid() { if (pv && pv.paused) { pv.play(); } }
+
+
+
+    // --- Moving Banner Carousel (Config-driven + Touch Drag + Auto-Cycle) ---
+
+    var DEFAULT_SLIDES = [
+
+      {
+
+        image: "https://drive.google.com/thumbnail?id=1DScQIAy-zIOM0Vh2_aY8QR5Qz6Nljp5E&sz=w1200",
+
+        disease: "जोड़ों का दर्द व गठिया - घुटने, कमर, कंधे का दर्द",
+
+        text: "जोड़ों और कमर के दर्द के लिए अनुभवी आयुर्वेदिक परामर्श"
+
+      },
+
+      {
+
+        image: "https://drive.google.com/thumbnail?id=1t7W31jM0SpZSVuSW2qLLvebwECUxwvy-&sz=w1200",
+
+        disease: "नज़ला, श्वास व दमा - पुराना जुकाम, छींक, साँस फूलना, खाँसी",
+
+        text: "नज़ला, पुराना जुकाम, साँस फूलना, खाँसी और दमा की समस्या के लिए परामर्श"
+
+      },
+
+      {
+
+        image: "https://drive.google.com/thumbnail?id=1SUzPaSo5epc9ZKopFt9vFJIMbpc92fIW&sz=w1200",
+
+        disease: "बवासीर - पाइल्स, मस्से",
+
+        text: "बवासीर और मस्सों की समस्या के लिए गोपनीय व अनुभवी परामर्श"
+
+      },
+
+      {
+
+        image: "https://drive.google.com/thumbnail?id=1R2Pwtdackbdkme4rhJFdIp6LRO95krS-&sz=w1200",
+
+        disease: "पेट, पाचन व कमज़ोरी - गैस, कब्ज़, एसिडिटी, सूजन",
+
+        text: "गैस, कब्ज़, सूजन और पाचन की समस्याओं के लिए परामर्श"
+
+      },
+
+      {
+
+        image: "https://drive.google.com/thumbnail?id=1PHYFXSAPQhze4bqgqrPJFmnbGPfoM_Rs&sz=w1200",
+
+        disease: "मोटापा व वजन प्रबंधन - स्वस्थ जीवनशैली",
+
+        text: "स्वस्थ वजन, बेहतर ऊर्जा और आत्मविश्वास के लिए आयुर्वेदिक परामर्श"
+
+      },
+
+      {
+
+        image: "https://drive.google.com/thumbnail?id=1j2h1mbEjFzrHhMoViz22HRedeQps-HdU&sz=w1200",
+
+        disease: "अन्य स्वास्थ्य समस्या / सामान्य आयुर्वेदिक परामर्श",
+
+        text: "अन्य स्वास्थ्य समस्याओं और सामान्य आयुर्वेदिक परामर्श के लिए विशेषज्ञ सलाह"
+
+      }
+
+    ];
+
+
+
+    var bannerState = {
+
+      slides: DEFAULT_SLIDES.slice(),
+
+      idx: 0,
+
+      autoMs: 4000,
+
+      timer: null,
+
+      paused: false,
+
+      dragging: false,
+
+      startX: 0,
+
+      deltaX: 0
+
+    };
+
+
+
+    var bannerEl = document.getElementById("heroBanner");
+
+    var trackEl = document.getElementById("bannerTrack");
+
+    var dotsEl = document.getElementById("bannerDots");
+
+    var counterEl = document.getElementById("bannerCounter");
+
+    var progressEl = document.getElementById("bannerProgress");
+
+    var prevBtn = document.getElementById("bannerPrev");
+
+    var nextBtn = document.getElementById("bannerNext");
+
+
+
+    function escTxt(s) {
+
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    }
+
+
+
+    function shortDiseaseLabel(d) {
+
+      var str = String(d || "").trim();
+
+      if (!str) return "आयुर्वेदिक परामर्श";
+
+      var parts = str.split(" - ");
+
+      return parts[0].trim();
+
+    }
+
+
+
+    function restartProgress() {
+
+      if (!progressEl) return;
+
+      progressEl.style.transition = "none";
+
+      progressEl.style.width = "0%";
+
+      if (bannerState.paused || bannerState.slides.length <= 1) return;
+
+      void progressEl.offsetWidth;
+
+      progressEl.style.transition = "width " + bannerState.autoMs + "ms linear";
+
+      progressEl.style.width = "100%";
+
+    }
+
+
+
+    function updateBannerPosition(animate) {
+
+      if (!trackEl) return;
+
+      var total = bannerState.slides.length;
+
+      if (total === 0) return;
+
+      if (bannerState.idx < 0) bannerState.idx = total - 1;
+
+      if (bannerState.idx >= total) bannerState.idx = 0;
+
+
+
+      if (!animate) trackEl.style.transition = "none";
+
+      else trackEl.style.transition = "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)";
+
+      trackEl.style.transform = "translate3d(" + (-bannerState.idx * 100) + "%, 0, 0)";
+
+
+
+      if (counterEl) counterEl.textContent = (bannerState.idx + 1) + " / " + total;
+
+      if (dotsEl) {
+
+        var dots = dotsEl.querySelectorAll(".banner-dot");
+
+        dots.forEach(function(dot, i) {
+
+          dot.classList.toggle("active", i === bannerState.idx);
+
+        });
+
+      }
+
+      restartProgress();
+
+    }
+
+
+
+    function startAutoCycle() {
+
+      if (bannerState.timer) clearInterval(bannerState.timer);
+
+      if (bannerState.slides.length <= 1) return;
+
+      bannerState.timer = setInterval(function() {
+
+        if (!bannerState.paused && !bannerState.dragging && !document.hidden) {
+
+          bannerState.idx++;
+
+          updateBannerPosition(true);
+
+        }
+
+      }, bannerState.autoMs);
+
+      restartProgress();
+
+    }
+
+
+
+    function renderBanner(newSlides) {
+
+      if (!trackEl || !dotsEl) return;
+
+      if (Array.isArray(newSlides) && newSlides.length > 0) {
+
+        bannerState.slides = newSlides;
+
+      }
+
+      if (bannerState.idx >= bannerState.slides.length) bannerState.idx = 0;
+
+
+
+      var slidesHtml = bannerState.slides.map(function(s, i) {
+
+        var tag = shortDiseaseLabel(s.disease);
+
+        var cap = s.text || s.disease || "";
+
+        return (
+
+          '<div class="banner-slide">' +
+
+            '<img src="' + escTxt(s.image) + '" alt="' + escTxt(tag) + '" loading="' + (i === 0 ? 'eager' : 'lazy') + '">' +
+
+            '<div class="banner-scrim"></div>' +
+
+            '<div class="banner-caption">' +
+
+              '<div class="banner-disease-tag">🌿 ' + escTxt(tag) + '</div>' +
+
+              '<div class="banner-text">' + escTxt(cap) + '</div>' +
+
+            '</div>' +
+
+          '</div>'
+
+        );
+
+      }).join("");
+
+      trackEl.innerHTML = slidesHtml;
+
+
+
+      var showNav = bannerState.slides.length > 1;
+
+      if (prevBtn) prevBtn.style.display = showNav ? "flex" : "none";
+
+      if (nextBtn) nextBtn.style.display = showNav ? "flex" : "none";
+
+
+
+      dotsEl.innerHTML = showNav ? bannerState.slides.map(function(_, i) {
+
+        return '<button type="button" class="banner-dot' + (i === bannerState.idx ? ' active' : '') + '" data-idx="' + i + '" aria-label="स्लाइड ' + (i + 1) + '"></button>';
+
+      }).join("") : "";
+
+
+
+      dotsEl.querySelectorAll(".banner-dot").forEach(function(btn) {
+
+        btn.addEventListener("click", function() {
+
+          bannerState.idx = Number(btn.getAttribute("data-idx") || 0);
+
+          updateBannerPosition(true);
+
+          startAutoCycle();
+
+        });
+
+      });
+
+
+
+      updateBannerPosition(false);
+
+      startAutoCycle();
+
+    }
+
+
+
+    if (prevBtn) {
+
+      prevBtn.addEventListener("click", function() {
+
+        bannerState.idx--;
+
+        updateBannerPosition(true);
+
+        startAutoCycle();
+
+      });
+
+    }
+
+    if (nextBtn) {
+
+      nextBtn.addEventListener("click", function() {
+
+        bannerState.idx++;
+
+        updateBannerPosition(true);
+
+        startAutoCycle();
+
+      });
+
+    }
+
+
+
+    if (bannerEl) {
+
+      bannerEl.addEventListener("mouseenter", function() { bannerState.paused = true; restartProgress(); });
+
+      bannerEl.addEventListener("mouseleave", function() {
+
+        bannerState.paused = false;
+
+        if (bannerState.dragging) finishDrag();
+
+        else restartProgress();
+
+      });
+
+      bannerEl.addEventListener("keydown", function(e) {
+
+        if (e.key === "ArrowLeft") { bannerState.idx--; updateBannerPosition(true); startAutoCycle(); }
+
+        if (e.key === "ArrowRight") { bannerState.idx++; updateBannerPosition(true); startAutoCycle(); }
+
+      });
+
+
+
+      function beginDrag(x) {
+
+        if (bannerState.slides.length <= 1) return;
+
+        bannerState.dragging = true;
+
+        bannerState.paused = true;
+
+        bannerState.startX = x;
+
+        bannerState.deltaX = 0;
+
+        bannerEl.classList.add("dragging");
+
+      }
+
+      function moveDrag(x) {
+
+        if (!bannerState.dragging || !trackEl) return;
+
+        bannerState.deltaX = x - bannerState.startX;
+
+        var width = bannerEl.clientWidth || 1;
+
+        var pctOffset = (bannerState.deltaX / width) * 100;
+
+        trackEl.style.transform = "translate3d(" + (-bannerState.idx * 100 + pctOffset) + "%, 0, 0)";
+
+      }
+
+      function finishDrag() {
+
+        if (!bannerState.dragging) return;
+
+        bannerState.dragging = false;
+
+        bannerState.paused = false;
+
+        bannerEl.classList.remove("dragging");
+
+        if (bannerState.deltaX < -40) bannerState.idx++;
+
+        else if (bannerState.deltaX > 40) bannerState.idx--;
+
+        bannerState.deltaX = 0;
+
+        updateBannerPosition(true);
+
+        startAutoCycle();
+
+      }
+
+
+
+      bannerEl.addEventListener("touchstart", function(e) {
+
+        if (e.touches && e.touches.length === 1) beginDrag(e.touches[0].clientX);
+
+      }, { passive: true });
+
+      bannerEl.addEventListener("touchmove", function(e) {
+
+        if (e.touches && e.touches.length === 1) moveDrag(e.touches[0].clientX);
+
+      }, { passive: true });
+
+      bannerEl.addEventListener("touchend", finishDrag);
+
+      bannerEl.addEventListener("touchcancel", finishDrag);
+
+
+
+      bannerEl.addEventListener("mousedown", function(e) {
+
+        if (e.target && e.target.closest("button")) return;
+
+        beginDrag(e.clientX);
+
+      });
+
+      window.addEventListener("mousemove", function(e) {
+
+        if (bannerState.dragging) moveDrag(e.clientX);
+
+      });
+
+      window.addEventListener("mouseup", function() {
+
+        if (bannerState.dragging) finishDrag();
+
+      });
+
+    }
+
+
+
+    document.addEventListener("visibilitychange", function() {
+
+      if (!document.hidden) restartProgress();
+
+    });
+
+
+
+    renderBanner(DEFAULT_SLIDES);
+
+
+
     var WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzvZ8AAl0F3hNA_mp7XEo-2r7y6zMcUJQgPAaIWhIe7S-yTTqZ3P4rWpd-syG6oybkx/exec";
+
     fetch(WEB_APP_URL + "?api=config")
+
       .then(function(r) { return r.json(); })
+
       .then(function(d) {
+
         if (!d) return;
-        if (d.posterUrl && pv) pv.poster = d.posterUrl;
+
+        if (d.slideAutoMs && Number(d.slideAutoMs) >= 1500) {
+
+          bannerState.autoMs = Number(d.slideAutoMs);
+
+        }
+
+        if (Array.isArray(d.slides) && d.slides.length > 0) {
+
+          renderBanner(d.slides);
+
+        }
+
         var pUrl = (d.paidUrl || "").trim();
+
         var pFee = (d.paidFee || "").trim();
+
         var pLbl = (d.paidLabel || "").trim() || (pFee ? ("🩺 ₹" + pFee + " — 7-Day Care Plan + 1-on-1 Call & Rx Slip") : "");
+
         ["paidSlotBtn", "tyPaidBtn"].forEach(function(id) {
+
           var el = document.getElementById(id);
+
           if (!el) return;
+
           if (pUrl) el.href = pUrl;
+
           if (pLbl) el.textContent = pLbl;
+
         });
+
         if (d.shareText && String(d.shareText).trim()) {
+
           dynamicShareText = String(d.shareText).trim();
+
           syncWaHref();
+
         }
+
       })
+
       .catch(function() {});
+
+
+
     var BASE_SHARE_URL = "https://mediconnectpulse.github.io/RMP-TOOL/";
+
     var urlParams = new URLSearchParams(window.location.search);
+
     var activeRefCode = (urlParams.get("r") || "").trim();
+
     try {
+
       if (activeRefCode) {
+
         localStorage.setItem("rmp_referred_by", activeRefCode);
+
         localStorage.setItem("rmp_referred_ts", String(Date.now()));
+
       } else {
+
         var savedRef = (localStorage.getItem("rmp_referred_by") || "").trim();
+
         var savedTs = Number(localStorage.getItem("rmp_referred_ts") || 0);
+
         if (savedRef && savedTs && (Date.now() - savedTs) < 7 * 86400000) {
+
           activeRefCode = savedRef;
+
         }
+
       }
+
     } catch(e) {}
+
     var myOwnRefCode = "";
+
     try { myOwnRefCode = (localStorage.getItem("rmp_my_ref") || "").trim(); } catch(e) {}
+
     syncWaHref();
+
     if (myOwnRefCode) {
+
       var sbInit = document.getElementById("shareWaBtn");
+
       if (sbInit) sbInit.innerText = "🎁 अपना Personal Link (" + myOwnRefCode + ") WhatsApp पर शेयर करें";
+
     }
+
     if (activeRefCode) {
+
       var cbf = document.getElementById("cbFormFrame");
+
       if (cbf) cbf.src = "https://docs.google.com/forms/d/e/1FAIpQLSe9OtaOIOSoqj6AEyCtoiUF5IcjnaWeAmgQ7j3e89bjrlsluw/viewform?embedded=true&entry.302002637=" + encodeURIComponent(activeRefCode);
+
     }
+
     function toggleRefFetch() {
+
       var b = document.getElementById("refFetchBox");
+
       if (b) {
+
         b.style.display = (b.style.display === "none") ? "block" : "none";
+
         if (b.style.display === "block") b.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
       }
+
     }
+
     function fetchMyRef() {
+
       var mob = (document.getElementById("rfMob").value || "").replace(/[^0-9]/g, "");
+
       var tok = (document.getElementById("rfTok").value || "").replace(/[^0-9]/g, "");
+
       var msg = document.getElementById("rfMsg");
+
       var btn = document.getElementById("rfBtn");
+
       if (mob.length !== 10) { msg.style.color = "#DC2626"; msg.innerText = "कृपया सही 10 अंकों का मोबाइल नंबर डालें।"; return; }
+
       if (!tok) { msg.style.color = "#DC2626"; msg.innerText = "कृपया अपना Token नंबर भी डालें।"; return; }
+
       btn.disabled = true; btn.innerText = "जाँच..."; msg.innerText = "";
+
       fetch(WEB_APP_URL + "?api=ref&mob=" + encodeURIComponent(mob) + "&tok=" + encodeURIComponent(tok))
+
         .then(function(r) { return r.json(); })
+
         .then(function(d) {
+
           btn.disabled = false; btn.innerText = "चेक करें";
+
           if (!d || d.status !== "CONFIRMED") {
+
             msg.style.color = "#92400E";
+
             msg.innerText = (d && d.message) ? d.message : "बुकिंग कन्फ़र्म नहीं मिली।";
+
             return;
+
           }
+
           activeRefCode = d.myCode || "";
+
           myOwnRefCode = d.myCode || "";
+
           try { if (myOwnRefCode) localStorage.setItem("rmp_my_ref", myOwnRefCode); } catch(e) {}
+
           msg.style.color = "#15803D";
+
           msg.innerHTML = "✅ नमस्ते " + (d.name || "") + " जी! आपका Personal Link तैयार है (Paid रेफरल: " + (d.count1 || 0) + "/" + (d.req1 || 3) + ") — अब ऊपर हरा शेयर बटन दबाएं!";
+
           var sb = document.getElementById("shareWaBtn");
+
           if (sb) sb.innerText = "🎁 अपना Personal Link (" + activeRefCode + ") WhatsApp पर शेयर करें";
+
           syncWaHref();
+
         })
+
         .catch(function() {
+
           btn.disabled = false; btn.innerText = "चेक करें";
+
           msg.style.color = "#DC2626"; msg.innerText = "नेटवर्क त्रुटि — कृपया दोबारा प्रयास करें।";
+
         });
+
     }
+
     var cachedVideoFile = null;
+
     var videoPreloadPromise = null;
+
     function preloadShareVideo() {
+
       if (videoPreloadPromise) return videoPreloadPromise;
+
       if (!navigator.share || !navigator.canShare) return Promise.resolve(null);
+
       videoPreloadPromise = fetch("RMP_Wellness_Promo_Video.mp4")
+
         .then(function(r) { return r.ok ? r.blob() : null; })
+
         .then(function(blob) {
+
           if (!blob) return null;
+
           try {
+
             var f = new File([blob], "RMP_Wellness_Promo_Video.mp4", { type: "video/mp4" });
+
             if (navigator.canShare({ files: [f] })) {
+
               cachedVideoFile = f;
+
               return f;
+
             }
+
           } catch(e) {}
+
           return null;
+
         })
+
         .catch(function() { return null; });
+
       return videoPreloadPromise;
+
     }
+
     preloadShareVideo();
 
 
+
     function getShareLink() {
+
       var codeToShare = myOwnRefCode || activeRefCode;
+
       return BASE_SHARE_URL + (codeToShare ? ("?r=" + encodeURIComponent(codeToShare)) : "");
+
     }
+
     var dynamicShareText = "";
+
     function buildWaShareText(link) {
+
       var base = dynamicShareText || "🌿 *आर.एम.पी. वेलनेस — Free आयुर्वेदिक एक्सपर्ट कॉल-बैक*\nजोड़ों का दर्द/गठिया, नज़ला/साँस/दमा, गैस/कब्ज़, बवासीर या मोटापे के लिए घर बैठे सही मार्गदर्शन पाएं।\n\n👉 नीचे लिंक पर 1 मिनट में Free कॉल-बैक फॉर्म भरें:";
+
       return base.replace(/\s+$/, "") + "\n" + link;
+
     }
+
     function buildWaShareUrl() {
+
       return "https://wa.me/?text=" + encodeURIComponent(buildWaShareText(getShareLink()));
+
     }
+
     function syncWaHref(el) {
+
       var target = el || document.getElementById("shareWaBtn");
+
       if (target) target.href = buildWaShareUrl();
+
       return true;
+
     }
+
     function handleWaShare(e, el) {
+
       syncWaHref(el);
+
       var shareText = buildWaShareText(getShareLink());
+
       if (cachedVideoFile && navigator.share && navigator.canShare && navigator.canShare({ files: [cachedVideoFile] })) {
+
         if (e) e.preventDefault();
+
         navigator.share({
+
           files: [cachedVideoFile],
+
           title: "आर.एम.पी. वेलनेस — Free आयुर्वेदिक एक्सपर्ट कॉल-बैक",
+
           text: shareText
+
         }).catch(function(err) {
+
           if (err && err.name === "AbortError") return;
+
           window.open(buildWaShareUrl(), "_blank", "noopener,noreferrer");
+
         });
+
         return false;
+
       }
+
       if (navigator.share && navigator.canShare) {
+
         if (e) e.preventDefault();
+
         var btn = el || document.getElementById("shareWaBtn");
+
         var origTxt = btn ? btn.innerText : "";
+
         if (btn) btn.innerText = "⏳ वीडियो तैयार हो रहा है...";
+
         preloadShareVideo().then(function(f) {
+
           if (btn && origTxt) btn.innerText = origTxt;
+
           if (f) {
+
             return navigator.share({
+
               files: [f],
+
               title: "आर.एम.पी. वेलनेस — Free आयुर्वेदिक एक्सपर्ट कॉल-बैक",
+
               text: shareText
+
             });
+
           }
+
           window.open(buildWaShareUrl(), "_blank", "noopener,noreferrer");
+
         }).catch(function(err) {
+
           if (btn && origTxt) btn.innerText = origTxt;
+
           if (err && err.name === "AbortError") return;
+
           window.open(buildWaShareUrl(), "_blank", "noopener,noreferrer");
+
         });
+
         return false;
+
       }
+
       return true;
+
     }
+
     syncWaHref();
-  </script>
-</body>
-</html>
+
+  &lt;/script&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;
