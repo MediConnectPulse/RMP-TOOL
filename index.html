@@ -261,17 +261,43 @@
         <a id="shareWaBtn" class="btn btn-wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer" onclick="return handleWaShare(event, this)">🎁 WhatsApp पर दोस्तों को शेयर करें</a>
         <a id="paidSlotBtn" class="btn btn-alt" href="https://superprofile.bio/vp/product-6b1983eee591150007ceeb17" target="_blank" rel="noopener noreferrer">🩺 ₹499 — 7-Day Care Plan + 1-on-1 Call &amp; Rx Slip</a>
       </div>
-      <div style="text-align:center;margin-top:12px;">
-        <button type="button" onclick="toggleRefFetch()" style="background:none;border:none;color:#78350F;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px 10px;">🔗 पहले से Paid मरीज़ हैं? अपना Referral Link पाएं</button>
+      <div id="refToggleWrap" style="text-align:center;margin-top:12px;">
+        <button type="button" id="refToggleBtn" onclick="toggleRefFetch()" style="background:none;border:none;color:#78350F;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px 10px;">🔗 पहले से Paid मरीज़ हैं? अपना Referral Link पाएं</button>
       </div>
-      <div id="refFetchBox" style="display:none;margin-top:10px;padding:12px;background:#F9FAFB;border:1.5px solid #D97706;border-radius:12px;text-align:left;">
-        <div style="font-size:12px;font-weight:700;color:#78350F;margin-bottom:6px;">अपना बुकिंग वाला मोबाइल नंबर और Token नंबर डालें:</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <input type="tel" id="rfMob" maxlength="10" placeholder="मोबाइल (10 अंक)" style="flex:1.4;min-width:120px;padding:10px;border:1.5px solid #D97706;border-radius:8px;font-size:14px;">
-          <input type="tel" id="rfTok" maxlength="8" placeholder="Token# (जैसे 4)" style="flex:1;min-width:95px;padding:10px;border:1.5px solid #D97706;border-radius:8px;font-size:14px;">
-          <button type="button" id="rfBtn" onclick="fetchMyRef()" style="padding:10px 16px;min-height:42px;border:none;border-radius:8px;background:#78350F;color:#fff;font-weight:800;font-size:13px;cursor:pointer;">चेक करें</button>
+      <div id="refFetchBox" style="display:none;margin-top:10px;padding:14px;background:#FFFBEB;border:1.5px solid #D97706;border-radius:14px;text-align:left;">
+        <div id="rfLoginForm">
+          <div style="font-size:12px;font-weight:700;color:#78350F;margin-bottom:6px;">अपना बुकिंग वाला मोबाइल नंबर और Token नंबर डालें:</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input type="tel" id="rfMob" maxlength="10" placeholder="मोबाइल (10 अंक)" style="flex:1.4;min-width:120px;padding:10px;border:1.5px solid #D97706;border-radius:8px;font-size:14px;">
+            <input type="tel" id="rfTok" maxlength="8" placeholder="Token# (जैसे 4)" style="flex:1;min-width:95px;padding:10px;border:1.5px solid #D97706;border-radius:8px;font-size:14px;">
+            <button type="button" id="rfBtn" onclick="fetchMyRef()" style="padding:10px 16px;min-height:42px;border:none;border-radius:8px;background:#78350F;color:#fff;font-weight:800;font-size:13px;cursor:pointer;">चेक करें</button>
+          </div>
+          <div id="rfMsg" style="margin-top:8px;font-size:12px;font-weight:700;"></div>
         </div>
-        <div id="rfMsg" style="margin-top:8px;font-size:12px;font-weight:700;"></div>
+        <div id="partnerPanel" style="display:none;margin-top:6px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <div id="ppWelcome" style="font-size:14px;font-weight:800;color:#064E3B;"></div>
+            <button type="button" onclick="logoutPartnerPanel()" style="background:#fff;border:1px solid #D1D5DB;color:#374151;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;cursor:pointer;">लॉग आउट / बदलें</button>
+          </div>
+          <div id="ppNotice" style="display:none;background:#FEF3C7;border:1px solid #F59E0B;color:#92400E;font-size:12px;font-weight:700;padding:8px 10px;border-radius:8px;margin-bottom:10px;"></div>
+          <div style="background:#fff;border:1px solid #FCD34D;border-radius:10px;padding:10px;margin-bottom:10px;">
+            <div style="font-size:11px;color:#6B7280;font-weight:700;">आपका Personal Referral Code</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;flex-wrap:wrap;">
+              <span id="ppCode" style="font-size:16px;font-weight:900;color:#064E3B;letter-spacing:0.5px;"></span>
+              <button type="button" onclick="copyPartnerLink()" style="background:#065F46;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer;">📋 Link कॉपी करें</button>
+            </div>
+            <div id="ppLink" style="font-size:11px;color:#4B5563;word-break:break-all;margin-top:4px;"></div>
+            <div id="ppCopyMsg" style="font-size:11px;color:#15803D;font-weight:700;margin-top:4px;"></div>
+          </div>
+          <div id="ppProgress" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;"></div>
+          <div id="ppEarningsWrap" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px;"></div>
+          <div id="ppHistoryWrap" style="display:none;background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:10px;margin-bottom:8px;">
+            <div style="font-size:12px;font-weight:800;color:#064E3B;margin-bottom:6px;">हाल की रेफरल गतिविधि (गोपनीय)</div>
+            <div id="ppHistoryList" style="font-size:12px;color:#374151;"></div>
+          </div>
+          <div id="ppMeta" style="font-size:11px;color:#6B7280;line-height:1.5;"></div>
+          <div id="ppSupport" style="font-size:11px;color:#78350F;font-weight:700;margin-top:6px;"></div>
+        </div>
       </div>
       <div class="note">100% सुरक्षित एवं गोपनीय आयुर्वेदिक परामर्श • हमारे विशेषज्ञ खुद कॉल करेंगे</div>
     </div>
@@ -548,6 +574,15 @@
           dynamicShareText = String(d.shareText).trim();
           syncWaHref();
         }
+        if (d.refPanelEnabled === false) {
+          var rtw = document.getElementById("refToggleWrap");
+          var rfb = document.getElementById("refFetchBox");
+          if (rtw) rtw.style.display = "none";
+          if (rfb) rfb.style.display = "none";
+        } else if (d.refPanelTitle && String(d.refPanelTitle).trim()) {
+          var rtb = document.getElementById("refToggleBtn");
+          if (rtb) rtb.textContent = String(d.refPanelTitle).trim();
+        }
       })
       .catch(function() {});
 
@@ -584,6 +619,112 @@
         if (b.style.display === "block") b.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
     }
+    function escapeHtmlSafe(v) {
+      return String(v == null ? "" : v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+    function renderPartnerPanel(d) {
+      var login = document.getElementById("rfLoginForm");
+      var panel = document.getElementById("partnerPanel");
+      if (login) login.style.display = "none";
+      if (panel) panel.style.display = "block";
+      var w = document.getElementById("ppWelcome");
+      if (w) w.textContent = "✅ नमस्ते " + (d.name || "पार्टनर") + " जी";
+      var n = document.getElementById("ppNotice");
+      if (n) {
+        if (d.panelNotice) { n.textContent = "📢 " + d.panelNotice; n.style.display = "block"; }
+        else { n.style.display = "none"; }
+      }
+      var cEl = document.getElementById("ppCode");
+      if (cEl) cEl.textContent = d.myCode || "";
+      var lEl = document.getElementById("ppLink");
+      var shareLink = getShareLink();
+      if (lEl) lEl.textContent = shareLink;
+      var pWrap = document.getElementById("ppProgress");
+      if (pWrap) {
+        var c1 = Number(d.count1 || 0), r1 = Math.max(1, Number(d.req1 || 3));
+        var c2 = Number(d.count2 || 0), r2 = Math.max(1, Number(d.req2 || 15));
+        var pct1 = Math.min(100, Math.round((c1 / r1) * 100));
+        var pct2 = Math.min(100, Math.round((c2 / r2) * 100));
+        pWrap.innerHTML =
+          '<div style="background:#fff;border:1px solid #D1FAE5;border-radius:10px;padding:8px;">' +
+            '<div style="font-size:11px;color:#065F46;font-weight:700;">Tier-1 (' + escapeHtmlSafe(d.days1 || 7) + ' दिन)</div>' +
+            '<div style="font-size:15px;font-weight:900;color:#064E3B;">' + c1 + ' / ' + r1 + '</div>' +
+            '<div style="height:6px;background:#E5E7EB;border-radius:99px;margin-top:4px;overflow:hidden;"><div style="height:100%;width:' + pct1 + '%;background:#16A34A;"></div></div>' +
+          '</div>' +
+          '<div style="background:#fff;border:1px solid #DBEAFE;border-radius:10px;padding:8px;">' +
+            '<div style="font-size:11px;color:#1D4ED8;font-weight:700;">Tier-2 (' + escapeHtmlSafe(d.days2 || 30) + ' दिन)</div>' +
+            '<div style="font-size:15px;font-weight:900;color:#1E3A8A;">' + c2 + ' / ' + r2 + '</div>' +
+            '<div style="height:6px;background:#E5E7EB;border-radius:99px;margin-top:4px;overflow:hidden;"><div style="height:100%;width:' + pct2 + '%;background:#2563EB;"></div></div>' +
+          '</div>';
+      }
+      var eWrap = document.getElementById("ppEarningsWrap");
+      if (eWrap) {
+        if (d.panelShowEarnings === false) { eWrap.style.display = "none"; }
+        else {
+          eWrap.style.display = "grid";
+          eWrap.innerHTML =
+            '<div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:8px;"><div style="font-size:11px;color:#6B7280;">Tier-1 कमाई</div><div style="font-size:15px;font-weight:900;color:#064E3B;">₹' + escapeHtmlSafe(d.tier1Total || 0) + '</div></div>' +
+            '<div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:8px;"><div style="font-size:11px;color:#6B7280;">Tier-2 कमाई</div><div style="font-size:15px;font-weight:900;color:#064E3B;">₹' + escapeHtmlSafe(d.tier2Total || 0) + '</div></div>' +
+            '<div style="background:#FFF7ED;border:1px solid #FDBA74;border-radius:10px;padding:8px;"><div style="font-size:11px;color:#9A3412;">Pending Approval</div><div style="font-size:15px;font-weight:900;color:#9A3412;">₹' + escapeHtmlSafe(d.pendingTotal || 0) + '</div></div>' +
+            '<div style="background:#ECFDF5;border:1px solid #86EFAC;border-radius:10px;padding:8px;"><div style="font-size:11px;color:#166534;">Paid (मिल चुका)</div><div style="font-size:15px;font-weight:900;color:#166534;">₹' + escapeHtmlSafe(d.paidTotal || 0) + '</div></div>';
+        }
+      }
+      var hWrap = document.getElementById("ppHistoryWrap");
+      var hList = document.getElementById("ppHistoryList");
+      if (hWrap && hList) {
+        if (d.panelShowHistory === false) { hWrap.style.display = "none"; }
+        else {
+          var rows = Array.isArray(d.recentReferrals) ? d.recentReferrals : [];
+          hWrap.style.display = "block";
+          if (!rows.length) {
+            hList.textContent = "अभी कोई रेफरल बुकिंग नहीं आई है — ऊपर हरा शेयर बटन दबाएं!";
+          } else {
+            hList.innerHTML = '<table style="width:100%;border-collapse:collapse;font-size:11px;">' +
+              '<thead><tr style="text-align:left;border-bottom:1px solid #E5E7EB;color:#6B7280;"><th style="padding:4px 2px;">तारीख</th><th style="padding:4px 2px;">नाम</th><th style="padding:4px 2px;">स्थिति</th><th style="padding:4px 2px;text-align:right;">कमाई</th></tr></thead><tbody>' +
+              rows.map(function(row) {
+                return '<tr style="border-bottom:1px solid #F3F4F6;">' +
+                  '<td style="padding:5px 2px;">' + escapeHtmlSafe(row.date || '') + '</td>' +
+                  '<td style="padding:5px 2px;">' + escapeHtmlSafe(row.nameMasked || '') + '</td>' +
+                  '<td style="padding:5px 2px;font-weight:700;">' + escapeHtmlSafe(row.status || '') + '</td>' +
+                  '<td style="padding:5px 2px;text-align:right;font-weight:700;color:#065F46;">₹' + escapeHtmlSafe(row.commission || 0) + '</td>' +
+                '</tr>';
+              }).join('') + '</tbody></table>';
+          }
+        }
+      }
+      var mEl = document.getElementById("ppMeta");
+      if (mEl) {
+        mEl.textContent = "आख़िरी जाँच: " + (d.checkedAt || "") + (d.lastEarnTime ? (" • पिछली कमाई: " + d.lastEarnTime) : "");
+      }
+      var sEl = document.getElementById("ppSupport");
+      if (sEl) sEl.textContent = d.panelSupportText || "";
+    }
+    function copyPartnerLink() {
+      var link = getShareLink();
+      var cMsg = document.getElementById("ppCopyMsg");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(function() {
+          if (cMsg) cMsg.textContent = "✅ Link कॉपी हो गया!";
+        }).catch(function() {
+          if (cMsg) cMsg.textContent = link;
+        });
+      } else if (cMsg) {
+        cMsg.textContent = link;
+      }
+    }
+    function logoutPartnerPanel() {
+      myOwnRefCode = "";
+      try { localStorage.removeItem("rmp_my_ref"); } catch(e) {}
+      var login = document.getElementById("rfLoginForm");
+      var panel = document.getElementById("partnerPanel");
+      var msg = document.getElementById("rfMsg");
+      if (panel) panel.style.display = "none";
+      if (login) login.style.display = "block";
+      if (msg) msg.textContent = "";
+      var sb = document.getElementById("shareWaBtn");
+      if (sb) sb.innerText = "🎁 WhatsApp पर दोस्तों को शेयर करें";
+      syncWaHref();
+    }
     function fetchMyRef() {
       var mob = (document.getElementById("rfMob").value || "").replace(/[^0-9]/g, "");
       var tok = (document.getElementById("rfTok").value || "").replace(/[^0-9]/g, "");
@@ -604,8 +745,7 @@
           activeRefCode = d.myCode || "";
           myOwnRefCode = d.myCode || "";
           try { if (myOwnRefCode) localStorage.setItem("rmp_my_ref", myOwnRefCode); } catch(e) {}
-          msg.style.color = "#15803D";
-          msg.innerHTML = "✅ नमस्ते " + (d.name || "") + " जी! आपका Personal Link तैयार है (Paid रेफरल: " + (d.count1 || 0) + "/" + (d.req1 || 3) + ") — अब ऊपर हरा शेयर बटन दबाएं!";
+          renderPartnerPanel(d);
           var sb = document.getElementById("shareWaBtn");
           if (sb) sb.innerText = "🎁 अपना Personal Link (" + activeRefCode + ") WhatsApp पर शेयर करें";
           syncWaHref();
