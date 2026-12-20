@@ -260,7 +260,7 @@
       <div class="btn-group">
         <a id="shareWaBtn" class="btn btn-wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer" onclick="return handleWaShare(event, this)">🎁 WhatsApp पर दोस्तों को शेयर करें</a>
         <div id="modeSelectWrap" style="display:none;background:#F0FDF4;border:1.5px solid #86EFAC;border-radius:12px;padding:10px;text-align:center;">
-          <div style="font-size:12px;font-weight:800;color:#065F46;margin-bottom:7px;">परामर्श का तरीका चुनें (Choose Mode)</div>
+          <div style="font-size:12px;font-weight:800;color:#065F46;margin-bottom:7px;">परामर्श का तरीका चुनें · Choose Mode</div>
           <div id="modeChipsRow" style="display:flex;gap:7px;flex-wrap:wrap;justify-content:center;"></div>
           <div id="modeZonesNote" style="display:none;font-size:11px;font-weight:700;color:#9A3412;margin-top:6px;"></div>
         </div>
@@ -580,9 +580,9 @@
         var curRef = ((urlParams && urlParams.get("r")) || savedRef || "").trim().toUpperCase();
         var refQs = curRef ? ("&r=" + encodeURIComponent(curRef)) : "";
         var modes = [];
-        if (d.onCallOn) modes.push({ key: "ON-CALL", label: "📞 On-Call", sub: "7-Day Plan + Call & Rx", fee: (d.callFee || pFee || "299"), href: (pUrl || "https://superprofile.bio/vp/product-6b1983eee591150007ceeb17"), bg: "#EFF6FF", bd: "#3B82F6", fg: "#1E40AF" });
-        if (d.homeVisitOn) modes.push({ key: "HOME-VISIT", label: "🏠 Home-Visit", sub: "घर पर परामर्श स्लॉट", fee: (d.homeFee || pFee || "299"), href: (WEB_APP_URL + "?mode=HOME-VISIT" + refQs), bg: "#FFF7ED", bd: "#F97316", fg: "#9A3412" });
-        if (d.inClinicOn) modes.push({ key: "IN-CLINIC", label: "🏥 In-Clinic", sub: "क्लिनिक परामर्श स्लॉट", fee: (d.opdFee || pFee || "299"), href: (WEB_APP_URL + "?mode=IN-CLINIC" + refQs), bg: "#ECFDF5", bd: "#10B981", fg: "#065F46" });
+        if (d.onCallOn) modes.push({ key: "ON-CALL", label: "📞 ऑन-कॉल (On-Call)", sub: "कॉल परामर्श + 7-Day गाइड व Rx", fee: (d.callFee || pFee || "299"), href: (pUrl || "https://superprofile.bio/vp/product-6b1983eee591150007ceeb17"), bg: "#EFF6FF", bd: "#3B82F6", fg: "#1E40AF" });
+        if (d.homeVisitOn) modes.push({ key: "HOME-VISIT", label: "🏠 घर पर विज़िट (Home-Visit)", sub: "घर बैठे परामर्श स्लॉट", fee: (d.homeFee || pFee || "299"), href: (WEB_APP_URL + "?mode=HOME-VISIT" + refQs), bg: "#FFF7ED", bd: "#F97316", fg: "#9A3412" });
+        if (d.inClinicOn) modes.push({ key: "IN-CLINIC", label: "🏥 क्लिनिक विज़िट (In-Clinic)", sub: "क्लिनिक में परामर्श स्लॉट", fee: (d.opdFee || pFee || "299"), href: (WEB_APP_URL + "?mode=IN-CLINIC" + refQs), bg: "#ECFDF5", bd: "#10B981", fg: "#065F46" });
         var mWrap = document.getElementById("modeSelectWrap");
         var mRow = document.getElementById("modeChipsRow");
         var mZone = document.getElementById("modeZonesNote");
@@ -594,7 +594,7 @@
             }).join("");
             if (mZone) {
               if (d.homeVisitOn && d.homeZones && String(d.homeZones).trim()) {
-                mZone.textContent = "🏠 Home-Visit क्षेत्र: " + String(d.homeZones).trim();
+                mZone.textContent = "🏠 उपलब्ध क्षेत्र (Area): " + String(d.homeZones).trim();
                 mZone.style.display = "block";
               } else { mZone.style.display = "none"; }
             }
