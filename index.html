@@ -259,6 +259,11 @@
       </div>
       <div class="btn-group">
         <a id="shareWaBtn" class="btn btn-wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer" onclick="return handleWaShare(event, this)">🎁 WhatsApp पर दोस्तों को शेयर करें</a>
+        <div id="modeSelectWrap" style="display:none;background:#F0FDF4;border:1.5px solid #86EFAC;border-radius:12px;padding:10px;text-align:center;">
+          <div style="font-size:12px;font-weight:800;color:#065F46;margin-bottom:7px;">परामर्श का तरीका चुनें (Choose Mode)</div>
+          <div id="modeChipsRow" style="display:flex;gap:7px;flex-wrap:wrap;justify-content:center;"></div>
+          <div id="modeZonesNote" style="display:none;font-size:11px;font-weight:700;color:#9A3412;margin-top:6px;"></div>
+        </div>
         <a id="paidSlotBtn" class="btn btn-alt" href="https://superprofile.bio/vp/product-6b1983eee591150007ceeb17" target="_blank" rel="noopener noreferrer">🩺 ₹299 — 7-Day Care Plan + 1-on-1 Call &amp; Rx Slip</a>
       </div>
       <div id="refToggleWrap" style="text-align:center;margin-top:12px;">
@@ -570,6 +575,31 @@
           if (pUrl) el.href = pUrl;
           if (pLbl) el.textContent = pLbl;
         });
+        var curRef = (urlParams.get("r") || "").trim().toUpperCase();
+        var refQs = curRef ? ("&r=" + encodeURIComponent(curRef)) : "";
+        var modes = [];
+        if (d.onCallOn) modes.push({ key: "ON-CALL", label: "📞 On-Call", fee: (d.callFee || pFee || "299"), href: (pUrl || "https://superprofile.bio/vp/product-6b1983eee591150007ceeb17"), bg: "#EFF6FF", bd: "#3B82F6", fg: "#1E40AF" });
+        if (d.homeVisitOn) modes.push({ key: "HOME-VISIT", label: "🏠 Home-Visit", fee: (d.homeFee || pFee || "299"), href: (WEB_APP_URL + "?mode=HOME-VISIT" + refQs), bg: "#FFF7ED", bd: "#F97316", fg: "#9A3412" });
+        if (d.inClinicOn) modes.push({ key: "IN-CLINIC", label: "🏥 In-Clinic", fee: (d.opdFee || pFee || "299"), href: (WEB_APP_URL + "?mode=IN-CLINIC" + refQs), bg: "#ECFDF5", bd: "#10B981", fg: "#065F46" });
+        var mWrap = document.getElementById("modeSelectWrap");
+        var mRow = document.getElementById("modeChipsRow");
+        var mZone = document.getElementById("modeZonesNote");
+        if (mWrap && mRow) {
+          if (modes.length >= 2) {
+            mRow.innerHTML = modes.map(function(m) {
+              return '<a href="' + m.href + '" target="_blank" rel="noopener noreferrer" style="flex:1;min-width:110px;padding:9px 10px;border-radius:10px;background:' + m.bg + ';border:1.5px solid ' + m.bd + ';color:' + m.fg + ';font-size:13px;font-weight:800;text-decoration:none;display:inline-block;">' + m.label + '<br><span style="font-size:12px;">₹' + m.fee + '</span></a>';
+            }).join("");
+            if (mZone) {
+              if (d.homeVisitOn && d.homeZones && String(d.homeZones).trim()) {
+                mZone.textContent = "🏠 Home-Visit क्षेत्र: " + String(d.homeZones).trim();
+                mZone.style.display = "block";
+              } else { mZone.style.display = "none"; }
+            }
+            mWrap.style.display = "block";
+          } else {
+            mWrap.style.display = "none";
+          }
+        }
         if (d.shareText && String(d.shareText).trim()) {
           dynamicShareText = String(d.shareText).trim();
           syncWaHref();
