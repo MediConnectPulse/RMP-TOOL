@@ -575,19 +575,22 @@
           if (pUrl) el.href = pUrl;
           if (pLbl) el.textContent = pLbl;
         });
-        var curRef = (urlParams.get("r") || "").trim().toUpperCase();
+        var savedRef = "";
+        try { savedRef = (localStorage.getItem("rmp_referred_by") || "").trim(); } catch (e) {}
+        var curRef = ((urlParams && urlParams.get("r")) || savedRef || "").trim().toUpperCase();
         var refQs = curRef ? ("&r=" + encodeURIComponent(curRef)) : "";
         var modes = [];
-        if (d.onCallOn) modes.push({ key: "ON-CALL", label: "📞 On-Call", fee: (d.callFee || pFee || "299"), href: (pUrl || "https://superprofile.bio/vp/product-6b1983eee591150007ceeb17"), bg: "#EFF6FF", bd: "#3B82F6", fg: "#1E40AF" });
-        if (d.homeVisitOn) modes.push({ key: "HOME-VISIT", label: "🏠 Home-Visit", fee: (d.homeFee || pFee || "299"), href: (WEB_APP_URL + "?mode=HOME-VISIT" + refQs), bg: "#FFF7ED", bd: "#F97316", fg: "#9A3412" });
-        if (d.inClinicOn) modes.push({ key: "IN-CLINIC", label: "🏥 In-Clinic", fee: (d.opdFee || pFee || "299"), href: (WEB_APP_URL + "?mode=IN-CLINIC" + refQs), bg: "#ECFDF5", bd: "#10B981", fg: "#065F46" });
+        if (d.onCallOn) modes.push({ key: "ON-CALL", label: "📞 On-Call", sub: "7-Day Plan + Call & Rx", fee: (d.callFee || pFee || "299"), href: (pUrl || "https://superprofile.bio/vp/product-6b1983eee591150007ceeb17"), bg: "#EFF6FF", bd: "#3B82F6", fg: "#1E40AF" });
+        if (d.homeVisitOn) modes.push({ key: "HOME-VISIT", label: "🏠 Home-Visit", sub: "घर पर परामर्श स्लॉट", fee: (d.homeFee || pFee || "299"), href: (WEB_APP_URL + "?mode=HOME-VISIT" + refQs), bg: "#FFF7ED", bd: "#F97316", fg: "#9A3412" });
+        if (d.inClinicOn) modes.push({ key: "IN-CLINIC", label: "🏥 In-Clinic", sub: "क्लिनिक परामर्श स्लॉट", fee: (d.opdFee || pFee || "299"), href: (WEB_APP_URL + "?mode=IN-CLINIC" + refQs), bg: "#ECFDF5", bd: "#10B981", fg: "#065F46" });
         var mWrap = document.getElementById("modeSelectWrap");
         var mRow = document.getElementById("modeChipsRow");
         var mZone = document.getElementById("modeZonesNote");
+        var mainPaidBtn = document.getElementById("paidSlotBtn");
         if (mWrap && mRow) {
-          if (modes.length >= 2) {
+          if (showPaid && modes.length >= 2) {
             mRow.innerHTML = modes.map(function(m) {
-              return '<a href="' + m.href + '" target="_blank" rel="noopener noreferrer" style="flex:1;min-width:110px;padding:9px 10px;border-radius:10px;background:' + m.bg + ';border:1.5px solid ' + m.bd + ';color:' + m.fg + ';font-size:13px;font-weight:800;text-decoration:none;display:inline-block;">' + m.label + '<br><span style="font-size:12px;">₹' + m.fee + '</span></a>';
+              return '<a href="' + m.href + '" target="_blank" rel="noopener noreferrer" style="flex:1;min-width:125px;padding:10px 9px;border-radius:10px;background:' + m.bg + ';border:1.5px solid ' + m.bd + ';color:' + m.fg + ';font-size:13px;font-weight:800;text-decoration:none;display:inline-block;line-height:1.35;">' + m.label + ' — ₹' + m.fee + '<br><span style="font-size:10.5px;font-weight:700;opacity:0.88;">' + m.sub + '</span></a>';
             }).join("");
             if (mZone) {
               if (d.homeVisitOn && d.homeZones && String(d.homeZones).trim()) {
@@ -596,8 +599,10 @@
               } else { mZone.style.display = "none"; }
             }
             mWrap.style.display = "block";
+            if (mainPaidBtn) mainPaidBtn.style.display = "none";
           } else {
             mWrap.style.display = "none";
+            if (mainPaidBtn && showPaid) mainPaidBtn.style.display = "block";
           }
         }
         if (d.shareText && String(d.shareText).trim()) {
