@@ -252,19 +252,23 @@
           <div class="ty-step">2. विशेषज्ञ समीक्षा</div>
           <div class="ty-step">3. स्लॉट में कॉल</div>
         </div>
-        <a id="tyPaidBtn" href="https://superprofile.bio/vp/product-6b1983eee591150007ceeb17" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:10px;padding:8px 14px;background:#D97706;color:#fff;border-radius:8px;font-size:12px;font-weight:800;text-decoration:none;">🩺 ₹299 — 7-Day Care Plan + 1-on-1 Call &amp; Rx Slip</a>
+        <a id="tyPaidBtn" href="https://superprofile.bio/vp/product-6b1983eee591150007ceeb17" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:10px;padding:8px 14px;background:#B45309;color:#fff;border-radius:8px;font-size:12px;font-weight:800;text-decoration:none;">🩺 परामर्श बुक करें — ₹299</a>
       </div>
-      <div class="form-box">
-        <iframe id="cbFormFrame" src="https://docs.google.com/forms/d/e/1FAIpQLSe9OtaOIOSoqj6AEyCtoiUF5IcjnaWeAmgQ7j3e89bjrlsluw/viewform?embedded=true" width="100%" height="780" frameborder="0" marginheight="0" marginwidth="0" style="border:0;display:block;" onload="onFormFrameLoad()">लोड हो रहा है...</iframe>
+      <div style="text-align:center;">
+        <div style="font-size:19px;font-weight:900;color:#064E3B;line-height:1.3;">अनुभवी आयुर्वेदिक परामर्श</div>
+        <div style="font-size:13px;font-weight:700;color:#475569;margin:4px 0 14px;">7-Day वेलनेस गाइड + 1:1 परामर्श • सुरक्षित पेमेंट</div>
+        <a id="paidSlotBtn" class="btn btn-wa" style="font-size:17px;padding:16px 18px;box-shadow:0 6px 18px rgba(22,163,74,0.28);" href="https://superprofile.bio/vp/product-6b1983eee591150007ceeb17" target="_blank" rel="noopener noreferrer">🩺 परामर्श बुक करें — ₹299</a>
+        <div id="modeSubNote" style="font-size:12px;font-weight:700;color:#065F46;margin-top:8px;line-height:1.45;">पेमेंट के तुरंत बाद अपना पसंदीदा समय स्लॉट चुनें (On-Call / In-Clinic)</div>
+        <div id="modeZonesNote" style="display:none;font-size:11.5px;font-weight:700;color:#9A3412;margin-top:4px;"></div>
       </div>
-      <div class="btn-group">
-        <a id="shareWaBtn" class="btn btn-wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer" onclick="return handleWaShare(event, this)">🎁 WhatsApp पर दोस्तों को शेयर करें</a>
-        <div id="modeSelectWrap" style="display:none;background:#F0FDF4;border:1.5px solid #86EFAC;border-radius:12px;padding:10px;text-align:center;">
-          <div style="font-size:12px;font-weight:800;color:#065F46;margin-bottom:7px;">परामर्श का तरीका चुनें · Choose Mode</div>
-          <div id="modeChipsRow" style="display:flex;gap:7px;flex-wrap:wrap;justify-content:center;"></div>
-          <div id="modeZonesNote" style="display:none;font-size:11px;font-weight:700;color:#9A3412;margin-top:6px;"></div>
-        </div>
-        <a id="paidSlotBtn" class="btn btn-alt" href="https://superprofile.bio/vp/product-6b1983eee591150007ceeb17" target="_blank" rel="noopener noreferrer">🩺 ₹299 — 7-Day Care Plan + 1-on-1 Call &amp; Rx Slip</a>
+      <div style="text-align:center;margin-top:12px;">
+        <button type="button" id="freeCbToggleBtn" onclick="toggleFreeCb()" style="background:none;border:none;color:#065F46;font-size:13px;font-weight:800;text-decoration:underline;cursor:pointer;padding:6px 8px;">पहले फ़्री में पूछना है? फ़्री कॉल-बैक फॉर्म भरें</button>
+      </div>
+      <div id="freeCbDrawer" class="form-box" style="display:none;margin-top:10px;">
+        <iframe id="cbFormFrame" data-base-src="https://docs.google.com/forms/d/e/1FAIpQLSe9OtaOIOSoqj6AEyCtoiUF5IcjnaWeAmgQ7j3e89bjrlsluw/viewform?embedded=true" width="100%" height="780" frameborder="0" marginheight="0" marginwidth="0" style="border:0;display:block;" onload="onFormFrameLoad()">लोड हो रहा है...</iframe>
+      </div>
+      <div class="btn-group" style="margin-top:12px;">
+        <a id="shareWaBtn" class="btn btn-ref" style="min-height:44px;padding:11px 14px;font-size:13.5px;" href="https://wa.me/" target="_blank" rel="noopener noreferrer" onclick="return handleWaShare(event, this)">🎁 WhatsApp पर दोस्तों को शेयर करें</a>
       </div>
       <div id="refToggleWrap" style="text-align:center;margin-top:12px;">
         <button type="button" id="refToggleBtn" onclick="toggleRefFetch()" style="background:none;border:none;color:#78350F;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px 10px;">🔗 Refer • कमाएं</button>
@@ -311,6 +315,7 @@
   <script>
     var formLoads = 0;
     function onFormFrameLoad() {
+      if (!cbFormLoaded) return;
       formLoads++;
       if (formLoads >= 2) {
         var ty = document.getElementById("thankYouCard");
@@ -564,46 +569,35 @@
           renderBanner(d.slides);
         }
         var pUrl = (d.paidUrl || "").trim();
-        var pFee = (d.paidFee || "").trim();
-        var pLbl = (d.paidLabel || "").trim() || (pFee ? ("🩺 ₹" + pFee + " — 7-Day Care Plan + 1-on-1 Call & Rx Slip") : "");
+        var pFee = (d.paidFee || "299").trim();
+        var pLbl = (d.paidLabel || "").trim() || ("🩺 परामर्श बुक करें — ₹" + pFee);
         var showPaid = (d.paidVisible !== false);
         ["paidSlotBtn", "tyPaidBtn"].forEach(function(id) {
           var el = document.getElementById(id);
           if (!el) return;
           if (!showPaid) { el.style.display = "none"; return; }
-          el.style.display = (id === "tyPaidBtn") ? "inline-block" : "block";
+          el.style.display = (id === "tyPaidBtn") ? "inline-block" : "flex";
           if (pUrl) el.href = pUrl;
-          if (pLbl) el.textContent = pLbl;
+          el.textContent = pLbl;
         });
-        var savedRef = "";
-        try { savedRef = (localStorage.getItem("rmp_referred_by") || "").trim(); } catch (e) {}
-        var curRef = ((urlParams && urlParams.get("r")) || savedRef || "").trim().toUpperCase();
-        var refQs = curRef ? ("&r=" + encodeURIComponent(curRef)) : "";
-        var modes = [];
-        if (d.onCallOn) modes.push({ key: "ON-CALL", label: "📞 ऑन-कॉल (On-Call)", sub: "कॉल परामर्श + 7-Day गाइड व Rx", fee: (d.callFee || pFee || "299"), href: (pUrl || "https://superprofile.bio/vp/product-6b1983eee591150007ceeb17"), bg: "#EFF6FF", bd: "#3B82F6", fg: "#1E40AF" });
-        if (d.homeVisitOn) modes.push({ key: "HOME-VISIT", label: "🏠 घर पर विज़िट (Home-Visit)", sub: "घर बैठे परामर्श स्लॉट", fee: (d.homeFee || pFee || "299"), href: (WEB_APP_URL + "?mode=HOME-VISIT" + refQs), bg: "#FFF7ED", bd: "#F97316", fg: "#9A3412" });
-        if (d.inClinicOn) modes.push({ key: "IN-CLINIC", label: "🏥 क्लिनिक विज़िट (In-Clinic)", sub: "क्लिनिक में परामर्श स्लॉट", fee: (d.opdFee || pFee || "299"), href: (WEB_APP_URL + "?mode=IN-CLINIC" + refQs), bg: "#ECFDF5", bd: "#10B981", fg: "#065F46" });
-        var mWrap = document.getElementById("modeSelectWrap");
-        var mRow = document.getElementById("modeChipsRow");
-        var mZone = document.getElementById("modeZonesNote");
-        var mainPaidBtn = document.getElementById("paidSlotBtn");
-        if (mWrap && mRow) {
-          if (showPaid && modes.length >= 2) {
-            mRow.innerHTML = modes.map(function(m) {
-              return '<a href="' + m.href + '" target="_blank" rel="noopener noreferrer" style="flex:1;min-width:125px;padding:10px 9px;border-radius:10px;background:' + m.bg + ';border:1.5px solid ' + m.bd + ';color:' + m.fg + ';font-size:13px;font-weight:800;text-decoration:none;display:inline-block;line-height:1.35;">' + m.label + ' — ₹' + m.fee + '<br><span style="font-size:10.5px;font-weight:700;opacity:0.88;">' + m.sub + '</span></a>';
-            }).join("");
-            if (mZone) {
-              if (d.homeVisitOn && d.homeZones && String(d.homeZones).trim()) {
-                mZone.textContent = "🏠 उपलब्ध क्षेत्र (Area): " + String(d.homeZones).trim();
-                mZone.style.display = "block";
-              } else { mZone.style.display = "none"; }
-            }
-            mWrap.style.display = "block";
-            if (mainPaidBtn) mainPaidBtn.style.display = "none";
-          } else {
-            mWrap.style.display = "none";
-            if (mainPaidBtn && showPaid) mainPaidBtn.style.display = "block";
+        var modeNames = [];
+        if (d.onCallOn) modeNames.push("On-Call");
+        if (d.inClinicOn) modeNames.push("In-Clinic");
+        if (d.homeVisitOn) modeNames.push("Home-Visit");
+        var mSub = document.getElementById("modeSubNote");
+        if (mSub) {
+          if (!showPaid) { mSub.style.display = "none"; }
+          else {
+            mSub.style.display = "block";
+            mSub.textContent = "पेमेंट के तुरंत बाद अपना पसंदीदा समय स्लॉट चुनें" + (modeNames.length ? (" (" + modeNames.join(" / ") + ")") : "");
           }
+        }
+        var mZone = document.getElementById("modeZonesNote");
+        if (mZone) {
+          if (showPaid && d.homeVisitOn && d.homeZones && String(d.homeZones).trim()) {
+            mZone.textContent = "🏠 Home-Visit उपलब्ध क्षेत्र: " + String(d.homeZones).trim();
+            mZone.style.display = "block";
+          } else { mZone.style.display = "none"; }
         }
         if (d.shareText && String(d.shareText).trim()) {
           dynamicShareText = String(d.shareText).trim();
@@ -643,9 +637,26 @@
       var sbInit = document.getElementById("shareWaBtn");
       if (sbInit) sbInit.innerText = "🎁 अपना Personal Link (" + myOwnRefCode + ") WhatsApp पर शेयर करें";
     }
-    if (activeRefCode) {
+    var cbFormLoaded = false;
+    function ensureCbFormLoaded() {
+      if (cbFormLoaded) return;
       var cbf = document.getElementById("cbFormFrame");
-      if (cbf) cbf.src = "https://docs.google.com/forms/d/e/1FAIpQLSe9OtaOIOSoqj6AEyCtoiUF5IcjnaWeAmgQ7j3e89bjrlsluw/viewform?embedded=true&entry.302002637=" + encodeURIComponent(activeRefCode);
+      if (!cbf) return;
+      var base = cbf.getAttribute("data-base-src") || "";
+      if (!base) return;
+      formLoads = 0;
+      cbFormLoaded = true;
+      cbf.src = activeRefCode ? (base + "&entry.302002637=" + encodeURIComponent(activeRefCode)) : base;
+    }
+    function toggleFreeCb() {
+      var d = document.getElementById("freeCbDrawer");
+      var b = document.getElementById("freeCbToggleBtn");
+      if (!d) return;
+      var show = (d.style.display === "none");
+      if (show) ensureCbFormLoaded();
+      d.style.display = show ? "block" : "none";
+      if (b) b.textContent = show ? "▲ फ़्री कॉल-बैक फॉर्म बंद करें" : "पहले फ़्री में पूछना है? फ़्री कॉल-बैक फॉर्म भरें";
+      if (show) d.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
     function toggleRefFetch() {
       var b = document.getElementById("refFetchBox");
