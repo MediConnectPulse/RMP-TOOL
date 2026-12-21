@@ -23,9 +23,44 @@
 
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, Arial, sans-serif; background: #F3F6F4; color: #064E3B; padding: 14px; }
+    body { margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, Arial, sans-serif; background: linear-gradient(180deg, #F8FBF8 0%, #ECFDF5 100%); color: #064E3B; padding: 14px; }
     .wrap { max-width: 640px; margin: 0 auto; }
-    .card { background: #fff; border: 2px solid #D4AF37; border-radius: 16px; padding: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); margin-bottom: 14px; }
+    .card { background: #fff; border: 1.5px solid rgba(212, 175, 55, 0.78); border-radius: 20px; padding: 18px 16px; box-shadow: 0 10px 28px rgba(6, 78, 59, 0.08); margin-bottom: 14px; }
+    .value-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+    .value-pill { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 800; }
+    .problem-chips { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: 2px 2px 6px; margin: 0 0 12px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .problem-chips::-webkit-scrollbar { display: none; }
+    .problem-chip { flex: 0 0 auto; background: #F8FAFC; color: #064E3B; border: 1px solid #CBD5E1; border-radius: 999px; padding: 6px 11px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; transition: all 0.15s ease; }
+    .problem-chip.active { background: #064E3B; color: #FEF08A; border-color: #D4AF37; box-shadow: 0 2px 8px rgba(6,78,59,0.2); }
+    .btn-cta-hero {
+      flex-direction: column; gap: 2px;
+      background: linear-gradient(135deg, #15803D 0%, #16A34A 100%);
+      color: #fff; border: 1.5px solid rgba(250, 204, 21, 0.72);
+      border-radius: 14px; padding: 14px 16px; min-height: 58px;
+      box-shadow: 0 6px 20px rgba(22, 163, 74, 0.34);
+      animation: rmpPulse 2.8s ease-in-out infinite;
+    }
+    .btn-cta-main { font-size: 17.5px; font-weight: 900; line-height: 1.25; }
+    .btn-cta-sub { font-size: 11.5px; font-weight: 700; opacity: 0.94; line-height: 1.2; }
+    @keyframes rmpPulse {
+      0%, 100% { box-shadow: 0 6px 18px rgba(22, 163, 74, 0.30); }
+      50% { box-shadow: 0 8px 26px rgba(22, 163, 74, 0.48); }
+    }
+    .how-strip { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 10px; font-size: 11px; font-weight: 800; color: #065F46; flex-wrap: nowrap; }
+    .how-pill { flex: 1; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px; padding: 6px 4px; text-align: center; line-height: 1.25; }
+    .how-arr { color: #16A34A; font-weight: 900; font-size: 12px; flex-shrink: 0; }
+    .btn-share-pill, .btn-ref-pill, .btn-cb-pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      width: auto; min-height: 38px; padding: 8px 16px;
+      border-radius: 999px; font-size: 12.5px; font-weight: 800; line-height: 1.2;
+      cursor: pointer; text-decoration: none;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-share-pill:active, .btn-ref-pill:active, .btn-cb-pill:active { transform: scale(0.96); filter: brightness(0.96); }
+    .btn-cb-pill { background: #F0FDF4; color: #065F46; border: 1.5px solid #86EFAC; box-shadow: 0 2px 6px rgba(6, 95, 70, 0.08); }
+    .btn-share-pill { background: #FFFBEB; color: #78350F; border: 1.5px solid #D97706; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.12); }
+    .btn-ref-pill { background: #FFFFFF; color: #78350F; border: 1.5px solid #F59E0B; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.10); }
+    .pill-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .card-banner { padding: 6px; overflow: hidden; }
 
     /* Moving Banner Carousel */
@@ -255,23 +290,35 @@
         <a id="tyPaidBtn" href="https://superprofile.bio/vp/product-6b1983eee591150007ceeb17" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:10px;padding:8px 14px;background:#B45309;color:#fff;border-radius:8px;font-size:12px;font-weight:800;text-decoration:none;">🩺 परामर्श बुक करें — ₹299</a>
       </div>
       <div style="text-align:center;">
-        <div style="font-size:19px;font-weight:900;color:#064E3B;line-height:1.3;">अनुभवी आयुर्वेदिक परामर्श</div>
-        <div style="font-size:13px;font-weight:700;color:#475569;margin:4px 0 14px;">7-Day वेलनेस गाइड + 1:1 परामर्श • सुरक्षित पेमेंट</div>
-        <a id="paidSlotBtn" class="btn btn-wa" style="font-size:17px;padding:16px 18px;box-shadow:0 6px 18px rgba(22,163,74,0.28);" href="https://superprofile.bio/vp/product-6b1983eee591150007ceeb17" target="_blank" rel="noopener noreferrer">🩺 परामर्श बुक करें — ₹299</a>
-        <div id="modeSubNote" style="font-size:12px;font-weight:700;color:#065F46;margin-top:8px;line-height:1.45;">पेमेंट के तुरंत बाद अपना पसंदीदा समय स्लॉट चुनें (On-Call / In-Clinic)</div>
-        <div id="modeZonesNote" style="display:none;font-size:11.5px;font-weight:700;color:#9A3412;margin-top:4px;"></div>
+        <div style="font-size:20px;font-weight:900;color:#064E3B;line-height:1.25;">अनुभवी आयुर्वेदिक परामर्श</div>
+        <div class="value-pills">
+          <span class="value-pill">✓ 1:1 सलाह</span>
+          <span class="value-pill">✓ 7-Day गाइड</span>
+          <span class="value-pill">✓ सुरक्षित UPI</span>
+        </div>
+        <div id="problemChips" class="problem-chips" aria-label="अपनी समस्या चुनें"></div>
+        <a id="paidSlotBtn" class="btn btn-cta-hero" href="https://superprofile.bio/vp/product-6b1983eee591150007ceeb17" target="_blank" rel="noopener noreferrer">
+          <span id="paidBtnTitle" class="btn-cta-main">🩺 परामर्श बुक करें — ₹299</span>
+          <span id="paidBtnSub" class="btn-cta-sub">तुरंत स्लॉट चुनें • On-Call / In-Clinic</span>
+        </a>
+        <div id="howStrip" class="how-strip">
+          <div class="how-pill">1. ₹299 पेमेंट</div>
+          <span class="how-arr">→</span>
+          <div class="how-pill">2. स्लॉट चुनें</div>
+          <span class="how-arr">→</span>
+          <div class="how-pill">3. कॉल / विज़िट</div>
+        </div>
+        <div id="modeZonesNote" style="display:none;font-size:11.5px;font-weight:700;color:#9A3412;margin-top:6px;"></div>
       </div>
-      <div style="text-align:center;margin-top:12px;">
-        <button type="button" id="freeCbToggleBtn" onclick="toggleFreeCb()" style="background:none;border:none;color:#065F46;font-size:13px;font-weight:800;text-decoration:underline;cursor:pointer;padding:6px 8px;">पहले फ़्री में पूछना है? फ़्री कॉल-बैक फॉर्म भरें</button>
+      <div style="text-align:center;margin-top:14px;">
+        <button type="button" id="freeCbToggleBtn" class="btn-cb-pill" onclick="toggleFreeCb()">पहले फ़्री में पूछना है? फ़्री कॉल-बैक फॉर्म भरें</button>
       </div>
       <div id="freeCbDrawer" class="form-box" style="display:none;margin-top:10px;">
         <iframe id="cbFormFrame" data-base-src="https://docs.google.com/forms/d/e/1FAIpQLSe9OtaOIOSoqj6AEyCtoiUF5IcjnaWeAmgQ7j3e89bjrlsluw/viewform?embedded=true" width="100%" height="780" frameborder="0" marginheight="0" marginwidth="0" style="border:0;display:block;" onload="onFormFrameLoad()">लोड हो रहा है...</iframe>
       </div>
-      <div class="btn-group" style="margin-top:12px;">
-        <a id="shareWaBtn" class="btn btn-ref" style="min-height:44px;padding:11px 14px;font-size:13.5px;" href="https://wa.me/" target="_blank" rel="noopener noreferrer" onclick="return handleWaShare(event, this)">🎁 WhatsApp पर दोस्तों को शेयर करें</a>
-      </div>
-      <div id="refToggleWrap" style="text-align:center;margin-top:12px;">
-        <button type="button" id="refToggleBtn" onclick="toggleRefFetch()" style="background:none;border:none;color:#78350F;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px 10px;">🔗 Refer • कमाएं</button>
+      <div class="pill-row">
+        <a id="shareWaBtn" class="btn btn-share-pill" href="https://wa.me/" target="_blank" rel="noopener noreferrer" onclick="return handleWaShare(event, this)">🎁 WhatsApp शेयर</a>
+        <span id="refToggleWrap"><button type="button" id="refToggleBtn" class="btn-ref-pill" onclick="toggleRefFetch()">🔗 Refer • कमाएं</button></span>
       </div>
       <div id="refFetchBox" style="display:none;margin-top:10px;padding:14px;background:#FFFBEB;border:1.5px solid #D97706;border-radius:14px;text-align:left;">
         <div id="rfLoginForm">
@@ -418,6 +465,12 @@
           dot.classList.toggle("active", i === bannerState.idx);
         });
       }
+      var pChipsEl = document.getElementById("problemChips");
+      if (pChipsEl) {
+        pChipsEl.querySelectorAll(".problem-chip").forEach(function(ch, i) {
+          ch.classList.toggle("active", i === bannerState.idx);
+        });
+      }
       restartProgress();
     }
 
@@ -471,6 +524,20 @@
           startAutoCycle();
         });
       });
+      var chipsWrap = document.getElementById("problemChips");
+      if (chipsWrap) {
+        chipsWrap.innerHTML = bannerState.slides.map(function(s, i) {
+          return '<button type="button" class="problem-chip' + (i === bannerState.idx ? ' active' : '') + '" data-idx="' + i + '">🌿 ' + escTxt(shortDiseaseLabel(s.disease)) + '</button>';
+        }).join("");
+        chipsWrap.querySelectorAll(".problem-chip").forEach(function(ch) {
+          ch.addEventListener("click", function() {
+            bannerState.idx = Number(ch.getAttribute("data-idx") || 0);
+            updateBannerPosition(true);
+            startAutoCycle();
+            if (bannerEl) bannerEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          });
+        });
+      }
 
       updateBannerPosition(false);
       startAutoCycle();
@@ -572,25 +639,36 @@
         var pFee = (d.paidFee || "299").trim();
         var pLbl = (d.paidLabel || "").trim() || ("🩺 परामर्श बुक करें — ₹" + pFee);
         var showPaid = (d.paidVisible !== false);
-        ["paidSlotBtn", "tyPaidBtn"].forEach(function(id) {
-          var el = document.getElementById(id);
-          if (!el) return;
-          if (!showPaid) { el.style.display = "none"; return; }
-          el.style.display = (id === "tyPaidBtn") ? "inline-block" : "flex";
-          if (pUrl) el.href = pUrl;
-          el.textContent = pLbl;
-        });
         var modeNames = [];
         if (d.onCallOn) modeNames.push("On-Call");
         if (d.inClinicOn) modeNames.push("In-Clinic");
         if (d.homeVisitOn) modeNames.push("Home-Visit");
-        var mSub = document.getElementById("modeSubNote");
-        if (mSub) {
-          if (!showPaid) { mSub.style.display = "none"; }
+        var mainBtn = document.getElementById("paidSlotBtn");
+        if (mainBtn) {
+          if (!showPaid) { mainBtn.style.display = "none"; }
           else {
-            mSub.style.display = "block";
-            mSub.textContent = "पेमेंट के तुरंत बाद अपना पसंदीदा समय स्लॉट चुनें" + (modeNames.length ? (" (" + modeNames.join(" / ") + ")") : "");
+            mainBtn.style.display = "flex";
+            if (pUrl) mainBtn.href = pUrl;
+            var tEl = document.getElementById("paidBtnTitle");
+            var sEl = document.getElementById("paidBtnSub");
+            if (tEl) tEl.textContent = pLbl;
+            if (sEl) sEl.textContent = "तुरंत स्लॉट चुनें" + (modeNames.length ? (" • " + modeNames.join(" / ")) : "");
           }
+        }
+        var tyBtn = document.getElementById("tyPaidBtn");
+        if (tyBtn) {
+          if (!showPaid) { tyBtn.style.display = "none"; }
+          else {
+            tyBtn.style.display = "inline-block";
+            if (pUrl) tyBtn.href = pUrl;
+            tyBtn.textContent = pLbl;
+          }
+        }
+        var hStrip = document.getElementById("howStrip");
+        if (hStrip) {
+          hStrip.style.display = showPaid ? "flex" : "none";
+          var firstPill = hStrip.querySelector(".how-pill");
+          if (firstPill) firstPill.textContent = "1. ₹" + pFee + " पेमेंट";
         }
         var mZone = document.getElementById("modeZonesNote");
         if (mZone) {
