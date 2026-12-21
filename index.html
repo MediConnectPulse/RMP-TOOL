@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064E3B">
   <title>आर.एम.पी. वेलनेस — Free आयुर्वेदिक एक्सपर्ट कॉल-बैक</title>
 
   <!-- WhatsApp / Social Preview Card -->
@@ -28,9 +29,9 @@
     .card { background: #fff; border: 1.5px solid rgba(212, 175, 55, 0.78); border-radius: 20px; padding: 18px 16px; box-shadow: 0 10px 28px rgba(6, 78, 59, 0.08); margin-bottom: 14px; }
     .value-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
     .value-pill { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 800; }
-    .problem-chips { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: 2px 2px 6px; margin: 0 0 12px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .problem-chips { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: 2px 14px 6px 2px; margin: 0 0 12px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
     .problem-chips::-webkit-scrollbar { display: none; }
-    .problem-chip { flex: 0 0 auto; background: #F8FAFC; color: #064E3B; border: 1px solid #CBD5E1; border-radius: 999px; padding: 6px 11px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; transition: all 0.15s ease; }
+    .problem-chip { flex: 0 0 auto; scroll-snap-align: center; background: #F8FAFC; color: #064E3B; border: 1px solid #CBD5E1; border-radius: 999px; padding: 6px 11px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; transition: all 0.15s ease; }
     .problem-chip.active { background: #064E3B; color: #FEF08A; border-color: #D4AF37; box-shadow: 0 2px 8px rgba(6,78,59,0.2); }
     .btn-cta-hero {
       flex-direction: column; gap: 2px;
@@ -51,7 +52,7 @@
     .how-arr { color: #16A34A; font-weight: 900; font-size: 12px; flex-shrink: 0; }
     .btn-share-pill, .btn-ref-pill, .btn-cb-pill {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      width: auto; min-height: 38px; padding: 8px 16px;
+      width: auto; min-height: 38px; padding: 8px 14px; white-space: nowrap;
       border-radius: 999px; font-size: 12.5px; font-weight: 800; line-height: 1.2;
       cursor: pointer; text-decoration: none;
       transition: transform 0.12s ease, filter 0.15s ease;
@@ -317,7 +318,7 @@
         <iframe id="cbFormFrame" data-base-src="https://docs.google.com/forms/d/e/1FAIpQLSe9OtaOIOSoqj6AEyCtoiUF5IcjnaWeAmgQ7j3e89bjrlsluw/viewform?embedded=true" width="100%" height="780" frameborder="0" marginheight="0" marginwidth="0" style="border:0;display:block;" onload="onFormFrameLoad()">लोड हो रहा है...</iframe>
       </div>
       <div class="pill-row">
-        <a id="shareWaBtn" class="btn btn-share-pill" href="https://wa.me/" target="_blank" rel="noopener noreferrer" onclick="return handleWaShare(event, this)">🎁 WhatsApp शेयर</a>
+        <a id="shareWaBtn" class="btn-share-pill" href="https://wa.me/" target="_blank" rel="noopener noreferrer" onclick="return handleWaShare(event, this)">🎁 WhatsApp शेयर</a>
         <span id="refToggleWrap"><button type="button" id="refToggleBtn" class="btn-ref-pill" onclick="toggleRefFetch()">🔗 Refer • कमाएं</button></span>
       </div>
       <div id="refFetchBox" style="display:none;margin-top:10px;padding:14px;background:#FFFBEB;border:1.5px solid #D97706;border-radius:14px;text-align:left;">
