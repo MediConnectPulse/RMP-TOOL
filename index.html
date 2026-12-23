@@ -24,45 +24,49 @@
 
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, Arial, sans-serif; background: linear-gradient(180deg, #F8FBF8 0%, #ECFDF5 100%); color: #064E3B; padding: 14px; }
+    body { margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, Arial, sans-serif; background: linear-gradient(180deg, #F6FAF7 0%, #EAF7F0 100%); color: #064E3B; padding: 14px 12px 28px; }
     .wrap { max-width: 640px; margin: 0 auto; }
-    .card { background: #fff; border: 1.5px solid rgba(212, 175, 55, 0.78); border-radius: 20px; padding: 18px 16px; box-shadow: 0 10px 28px rgba(6, 78, 59, 0.08); margin-bottom: 14px; }
-    .value-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
-    .value-pill { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 800; }
-    .problem-chips { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: 2px 14px 6px 2px; margin: 0 0 12px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .card { background: #fff; border: 1px solid rgba(212, 175, 55, 0.52); border-radius: 22px; padding: 26px 20px 24px; box-shadow: 0 12px 32px rgba(6, 78, 59, 0.07); margin-bottom: 16px; overflow: hidden; }
+    .card-title { font-size: 22px; font-weight: 900; color: #064E3B; line-height: 1.28; letter-spacing: -0.2px; margin: 0 0 12px; }
+    .value-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+    .value-pill { background: #ECFDF5; color: #065F46; border: 1px solid #BBF7D0; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800; line-height: 1.2; }
+    .problem-chips { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; padding: 2px 16px 8px 2px; margin: 0 0 20px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
     .problem-chips::-webkit-scrollbar { display: none; }
-    .problem-chip { flex: 0 0 auto; scroll-snap-align: center; background: #F8FAFC; color: #064E3B; border: 1px solid #CBD5E1; border-radius: 999px; padding: 6px 11px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; transition: all 0.15s ease; }
-    .problem-chip.active { background: #064E3B; color: #FEF08A; border-color: #D4AF37; box-shadow: 0 2px 8px rgba(6,78,59,0.2); }
+    .problem-chip { flex: 0 0 auto; scroll-snap-align: center; background: #F8FAFC; color: #064E3B; border: 1px solid #CBD5E1; border-radius: 999px; min-height: 40px; padding: 9px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: all 0.15s ease; }
+    .problem-chip.active { background: #064E3B; color: #FEF08A; border-color: #D4AF37; box-shadow: 0 3px 10px rgba(6,78,59,0.22); }
     .btn-cta-hero {
-      flex-direction: column; gap: 2px;
+      flex-direction: column; gap: 4px;
       background: linear-gradient(135deg, #15803D 0%, #16A34A 100%);
-      color: #fff; border: 1.5px solid rgba(250, 204, 21, 0.72);
-      border-radius: 14px; padding: 14px 16px; min-height: 58px;
-      box-shadow: 0 6px 20px rgba(22, 163, 74, 0.34);
-      animation: rmpPulse 2.8s ease-in-out infinite;
+      color: #fff; border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 16px; padding: 16px 20px; min-height: 64px;
+      box-shadow: 0 8px 24px rgba(22, 163, 74, 0.28);
+      animation: rmpPulse 3s ease-in-out infinite;
     }
-    .btn-cta-main { font-size: 17.5px; font-weight: 900; line-height: 1.25; }
-    .btn-cta-sub { font-size: 11.5px; font-weight: 700; opacity: 0.94; line-height: 1.2; }
+    .btn-cta-main { font-size: 18px; font-weight: 900; line-height: 1.25; }
+    .btn-cta-sub { font-size: 12px; font-weight: 700; opacity: 0.94; line-height: 1.25; }
     @keyframes rmpPulse {
-      0%, 100% { box-shadow: 0 6px 18px rgba(22, 163, 74, 0.30); }
-      50% { box-shadow: 0 8px 26px rgba(22, 163, 74, 0.48); }
+      0%, 100% { box-shadow: 0 8px 20px rgba(22, 163, 74, 0.26); }
+      50% { box-shadow: 0 10px 28px rgba(22, 163, 74, 0.42); }
     }
-    .how-strip { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 10px; font-size: 11px; font-weight: 800; color: #065F46; flex-wrap: nowrap; }
-    .how-pill { flex: 1; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px; padding: 6px 4px; text-align: center; line-height: 1.25; }
-    .how-arr { color: #16A34A; font-weight: 900; font-size: 12px; flex-shrink: 0; }
+    .how-strip { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 16px; font-size: 11.5px; font-weight: 800; color: #065F46; flex-wrap: nowrap; }
+    .how-pill { flex: 1; background: #F4F9F6; border: 1px solid #D1E7DC; border-radius: 12px; padding: 9px 6px; text-align: center; line-height: 1.3; }
+    .how-arr { color: #16A34A; font-weight: 900; font-size: 13px; flex-shrink: 0; }
+    .zone-badge { display: none; font-size: 12px; font-weight: 800; color: #9A3412; background: #FFF7ED; border: 1px solid #FED7AA; border-radius: 999px; padding: 7px 14px; margin: 14px auto 0; max-width: 100%; line-height: 1.35; }
+    .sec-divider { border: 0; border-top: 1px solid #E5EFE9; margin: 22px 0 18px; }
     .btn-share-pill, .btn-ref-pill, .btn-cb-pill {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      width: auto; min-height: 38px; padding: 8px 14px; white-space: nowrap;
-      border-radius: 999px; font-size: 12.5px; font-weight: 800; line-height: 1.2;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      width: auto; max-width: 100%; min-height: 44px; padding: 10px 16px;
+      white-space: normal; text-align: center;
+      border-radius: 999px; font-size: 13px; font-weight: 800; line-height: 1.25;
       cursor: pointer; text-decoration: none;
       transition: transform 0.12s ease, filter 0.15s ease;
     }
-    .btn-share-pill:active, .btn-ref-pill:active, .btn-cb-pill:active { transform: scale(0.96); filter: brightness(0.96); }
-    .btn-cb-pill { background: #F0FDF4; color: #065F46; border: 1.5px solid #86EFAC; box-shadow: 0 2px 6px rgba(6, 95, 70, 0.08); }
-    .btn-share-pill { background: #FFFBEB; color: #78350F; border: 1.5px solid #D97706; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.12); }
-    .btn-ref-pill { background: #FFFFFF; color: #78350F; border: 1.5px solid #F59E0B; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.10); }
-    .pill-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .card-banner { padding: 6px; overflow: hidden; }
+    .btn-share-pill:active, .btn-ref-pill:active, .btn-cb-pill:active { transform: scale(0.97); filter: brightness(0.96); }
+    .btn-cb-pill { background: #F0FDF4; color: #065F46; border: 1.5px solid #86EFAC; box-shadow: 0 2px 6px rgba(6, 95, 70, 0.06); }
+    .btn-share-pill { background: #FFFBEB; color: #78350F; border: 1.5px solid #D97706; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.10); }
+    .btn-ref-pill { background: #FFFFFF; color: #78350F; border: 1.5px solid #F59E0B; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.08); }
+    .pill-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .card-banner { padding: 8px; overflow: hidden; }
 
     /* Moving Banner Carousel */
     .banner-wrap {
@@ -253,7 +257,7 @@
     .btn-wa { background: #16A34A; color: #fff; }
     .btn-ref { background: #FFFBEB; color: #78350F; border: 2px solid #D97706; box-shadow: 0 2px 6px rgba(217,119,6,0.12); }
     .btn-alt { background: #D97706; color: #fff; }
-    .note { text-align: center; font-size: 12px; color: #6B7280; margin-top: 8px; }
+    .note { text-align: center; font-size: 12px; color: #64748B; margin-top: 18px; line-height: 1.55; padding: 0 6px; }
     .ty-card { display: none; background: linear-gradient(135deg, #ECFDF5, #F0FDF4); border: 2px solid #16A34A; border-radius: 14px; padding: 18px 14px; margin-bottom: 14px; text-align: center; box-shadow: 0 4px 14px rgba(22,163,74,0.12); }
     .ty-tick { width: 48px; height: 48px; border-radius: 50%; background: #16A34A; color: #fff; font-size: 26px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 8px; }
     .ty-title { font-size: 18px; font-weight: 900; color: #065F46; margin-bottom: 6px; }
@@ -291,7 +295,7 @@
         <a id="tyPaidBtn" href="https://superprofile.bio/vp/product-6b1983eee591150007ceeb17" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:10px;padding:8px 14px;background:#B45309;color:#fff;border-radius:8px;font-size:12px;font-weight:800;text-decoration:none;">🩺 परामर्श बुक करें — ₹299</a>
       </div>
       <div style="text-align:center;">
-        <div style="font-size:20px;font-weight:900;color:#064E3B;line-height:1.25;">अनुभवी आयुर्वेदिक परामर्श</div>
+        <div class="card-title">अनुभवी आयुर्वेदिक परामर्श</div>
         <div class="value-pills">
           <span class="value-pill">✓ 1:1 सलाह</span>
           <span class="value-pill">✓ 7-Day गाइड</span>
@@ -309,9 +313,10 @@
           <span class="how-arr">→</span>
           <div class="how-pill">3. कॉल / विज़िट</div>
         </div>
-        <div id="modeZonesNote" style="display:none;font-size:11.5px;font-weight:700;color:#9A3412;margin-top:6px;"></div>
+        <div id="modeZonesNote" class="zone-badge"></div>
       </div>
-      <div style="text-align:center;margin-top:14px;">
+      <hr class="sec-divider">
+      <div style="text-align:center;">
         <button type="button" id="freeCbToggleBtn" class="btn-cb-pill" onclick="toggleFreeCb()">पहले फ़्री में पूछना है? फ़्री कॉल-बैक फॉर्म भरें</button>
       </div>
       <div id="freeCbDrawer" class="form-box" style="display:none;margin-top:10px;">
@@ -675,7 +680,7 @@
         if (mZone) {
           if (showPaid && d.homeVisitOn && d.homeZones && String(d.homeZones).trim()) {
             mZone.textContent = "🏠 Home-Visit उपलब्ध क्षेत्र: " + String(d.homeZones).trim();
-            mZone.style.display = "block";
+            mZone.style.display = "inline-block";
           } else { mZone.style.display = "none"; }
         }
         if (d.shareText && String(d.shareText).trim()) {
