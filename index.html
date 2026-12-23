@@ -29,11 +29,11 @@
     .card { background: #fff; border: 1px solid rgba(212, 175, 55, 0.52); border-radius: 22px; padding: 26px 20px 24px; box-shadow: 0 12px 32px rgba(6, 78, 59, 0.07); margin-bottom: 16px; overflow: hidden; }
     .card-title { font-size: 22px; font-weight: 900; color: #064E3B; line-height: 1.28; letter-spacing: -0.2px; margin: 0 0 12px; }
     .value-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
-    .value-pill { background: #ECFDF5; color: #065F46; border: 1px solid #BBF7D0; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800; line-height: 1.2; }
-    .problem-chips { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; padding: 2px 16px 8px 2px; margin: 0 0 20px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .value-pill { background: transparent; color: #047857; border: none; padding: 2px 6px; font-size: 12.5px; font-weight: 800; line-height: 1.2; }
+    .problem-chips { position: relative; display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; padding: 2px 16px 8px 2px; margin: 0 0 20px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
     .problem-chips::-webkit-scrollbar { display: none; }
     .problem-chip { flex: 0 0 auto; scroll-snap-align: center; background: #F8FAFC; color: #064E3B; border: 1px solid #CBD5E1; border-radius: 999px; min-height: 40px; padding: 9px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: all 0.15s ease; }
-    .problem-chip.active { background: #064E3B; color: #FEF08A; border-color: #D4AF37; box-shadow: 0 3px 10px rgba(6,78,59,0.22); }
+    .problem-chip.active { background: #064E3B; color: #FEF08A; border-color: #D4AF37; box-shadow: 0 4px 14px rgba(6,78,59,0.28); transform: scale(1.03); }
     .btn-cta-hero {
       flex-direction: column; gap: 4px;
       background: linear-gradient(135deg, #15803D 0%, #16A34A 100%);
@@ -473,9 +473,20 @@
       }
       var pChipsEl = document.getElementById("problemChips");
       if (pChipsEl) {
+        var activeChip = null;
         pChipsEl.querySelectorAll(".problem-chip").forEach(function(ch, i) {
-          ch.classList.toggle("active", i === bannerState.idx);
+          var isAct = (i === bannerState.idx);
+          ch.classList.toggle("active", isAct);
+          if (isAct) activeChip = ch;
         });
+        if (activeChip && pChipsEl.scrollWidth > pChipsEl.clientWidth) {
+          var targetLeft = activeChip.offsetLeft - (pChipsEl.clientWidth - activeChip.offsetWidth) / 2;
+          try {
+            pChipsEl.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+          } catch (e) {
+            pChipsEl.scrollLeft = Math.max(0, targetLeft);
+          }
+        }
       }
       restartProgress();
     }
