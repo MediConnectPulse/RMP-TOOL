@@ -52,6 +52,19 @@
     .how-pill { flex: 1; background: #F4F9F6; border: 1px solid #D1E7DC; border-radius: 12px; padding: 9px 6px; text-align: center; line-height: 1.3; }
     .how-arr { color: #16A34A; font-weight: 900; font-size: 13px; flex-shrink: 0; }
     .zone-badge { display: none; font-size: 12px; font-weight: 800; color: #9A3412; background: #FFF7ED; border: 1px solid #FED7AA; border-radius: 999px; padding: 7px 14px; margin: 14px auto 0; max-width: 100%; line-height: 1.35; }
+    .btn-home-checkup {
+      display: none; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      width: 100%; max-width: 100%; box-sizing: border-box;
+      margin: 14px auto 0; padding: 12px 16px; min-height: 56px;
+      background: linear-gradient(135deg, #F7FAF5 0%, #ECFDF5 100%);
+      border: 1.5px solid #D4AF37; border-radius: 14px;
+      color: #064E3B; text-decoration: none; text-align: center;
+      box-shadow: 0 3px 10px rgba(6, 78, 59, 0.08);
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+    .btn-home-checkup:active { transform: scale(0.99); box-shadow: 0 1px 4px rgba(6, 78, 59, 0.12); }
+    .btn-home-title { font-size: 15px; font-weight: 900; color: #064E3B; line-height: 1.25; }
+    .btn-home-sub { font-size: 11.5px; font-weight: 700; color: #065F46; line-height: 1.3; opacity: 0.92; }
     .sec-divider { border: 0; border-top: 1px solid #E5EFE9; margin: 22px 0 18px; }
     .btn-share-pill, .btn-ref-pill, .btn-cb-pill {
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
@@ -292,7 +305,7 @@
           <div class="ty-step">2. विशेषज्ञ समीक्षा</div>
           <div class="ty-step">3. स्लॉट में कॉल</div>
         </div>
-        <a id="tyPaidBtn" href="https://superprofile.bio/vp/product-6b1983eee591150007ceeb17" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:10px;padding:8px 14px;background:#B45309;color:#fff;border-radius:8px;font-size:12px;font-weight:800;text-decoration:none;">🩺 परामर्श बुक करें — ₹299</a>
+        <a id="tyPaidBtn" href="https://superprofile.bio/vp/product-6b1983eee591150007ceeb17" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:10px;padding:8px 14px;background:#B45309;color:#fff;border-radius:8px;font-size:12px;font-weight:800;text-decoration:none;">📞 कॉल परामर्श बुक करें — ₹299</a>
       </div>
       <div style="text-align:center;">
         <div class="card-title">अनुभवी आयुर्वेदिक परामर्श</div>
@@ -303,16 +316,20 @@
         </div>
         <div id="problemChips" class="problem-chips" aria-label="अपनी समस्या चुनें"></div>
         <a id="paidSlotBtn" class="btn btn-cta-hero" href="https://superprofile.bio/vp/product-6b1983eee591150007ceeb17" target="_blank" rel="noopener noreferrer">
-          <span id="paidBtnTitle" class="btn-cta-main">🩺 परामर्श बुक करें — ₹299</span>
-          <span id="paidBtnSub" class="btn-cta-sub">तुरंत स्लॉट चुनें • सुरक्षित ऑनलाइन बुकिंग</span>
+          <span id="paidBtnTitle" class="btn-cta-main">📞 कॉल परामर्श बुक करें — ₹299</span>
+          <span id="paidBtnSub" class="btn-cta-sub">1-on-1 फ़ोन कॉल परामर्श • 7-Day डिजिटल गाइड</span>
         </a>
         <div id="howStrip" class="how-strip">
           <div class="how-pill">1. ₹299 पेमेंट</div>
           <span class="how-arr">→</span>
           <div class="how-pill">2. स्लॉट चुनें</div>
           <span class="how-arr">→</span>
-          <div class="how-pill">3. कॉल / विज़िट</div>
+          <div class="how-pill">3. 1-on-1 फ़ोन कॉल</div>
         </div>
+        <a id="homeCheckupBtn" class="btn-home-checkup" href="https://superprofile.bio/vp/product-6b2cab422bbf1700073eed3e" target="_blank" rel="noopener noreferrer">
+          <span id="homeCheckupTitle" class="btn-home-title">🏠 घर पर स्वास्थ्य जांच (Home-Visit) — ₹1,599</span>
+          <span id="homeCheckupSub" class="btn-home-sub">Digital Nadi व Prakriti + Full Body Lab Test • घर से प्रमाणित लैब सैंपल कलेक्शन सुविधा</span>
+        </a>
         <div id="modeZonesNote" class="zone-badge"></div>
       </div>
       <hr class="sec-divider">
@@ -656,10 +673,9 @@
         var pFee = (d.paidFee || "299").trim();
         var pLbl = (d.paidLabel || "").trim() || ("🩺 परामर्श बुक करें — ₹" + pFee);
         var showPaid = (d.paidVisible !== false);
-        var modeNames = [];
-        if (d.onCallOn) modeNames.push("On-Call");
-        if (d.inClinicOn) modeNames.push("In-Clinic");
-        if (d.homeVisitOn) modeNames.push("Home-Visit");
+        var paidModes = [];
+        if (d.onCallOn) paidModes.push("1-on-1 फ़ोन कॉल");
+        if (d.inClinicOn) paidModes.push("क्लिनिक विज़िट");
         var mainBtn = document.getElementById("paidSlotBtn");
         if (mainBtn) {
           if (!showPaid) { mainBtn.style.display = "none"; }
@@ -669,7 +685,7 @@
             var tEl = document.getElementById("paidBtnTitle");
             var sEl = document.getElementById("paidBtnSub");
             if (tEl) tEl.textContent = pLbl;
-            if (sEl) sEl.textContent = "तुरंत स्लॉट चुनें" + (modeNames.length ? (" • " + modeNames.join(" / ")) : "");
+            if (sEl) sEl.textContent = (paidModes.length ? paidModes.join(" / ") : "1-on-1 फ़ोन कॉल") + " • 7-Day डिजिटल गाइड";
           }
         }
         var tyBtn = document.getElementById("tyPaidBtn");
@@ -687,12 +703,41 @@
           var firstPill = hStrip.querySelector(".how-pill");
           if (firstPill) firstPill.textContent = "1. ₹" + pFee + " पेमेंट";
         }
+        var hcBtn = document.getElementById("homeCheckupBtn");
+        if (hcBtn) {
+          if (d.homeVisitOn === false || d.homeCheckupVisible !== true) {
+            hcBtn.style.display = "none";
+          } else {
+            hcBtn.style.display = "flex";
+            if (d.homeCheckupUrl && String(d.homeCheckupUrl).trim()) {
+              hcBtn.href = String(d.homeCheckupUrl).trim();
+            }
+            var rawHc = (d.Home_Checkup_Fee != null && String(d.Home_Checkup_Fee).trim()) ? d.Home_Checkup_Fee : ((d.homeVisitPrice != null && String(d.homeVisitPrice).trim()) ? d.homeVisitPrice : d.homeFee);
+            var hcPrice = (rawHc != null && String(rawHc).trim()) ? String(rawHc).trim() : "1599";
+            var hcNum = Number(hcPrice.replace(/,/g, ""));
+            var hcFormatted = isFinite(hcNum) && hcNum > 0 ? hcNum.toLocaleString("en-IN") : hcPrice;
+            var hcTitle = document.getElementById("homeCheckupTitle");
+            if (hcTitle) {
+              var customTitle = (d.homeCheckupTitle && String(d.homeCheckupTitle).trim()) ? String(d.homeCheckupTitle).trim() : "";
+              hcTitle.textContent = customTitle ? customTitle.replace(/\{FEE\}/g, hcFormatted) : ("🏠 घर पर स्वास्थ्य जांच (Home-Visit) — ₹" + hcFormatted);
+            }
+            var hcSub = document.getElementById("homeCheckupSub");
+            if (hcSub && d.homeCheckupSub && String(d.homeCheckupSub).trim()) {
+              hcSub.textContent = String(d.homeCheckupSub).trim();
+            }
+          }
+        }
         var mZone = document.getElementById("modeZonesNote");
         if (mZone) {
           if (showPaid && d.homeVisitOn && d.homeZones && String(d.homeZones).trim()) {
             mZone.textContent = "🏠 Home-Visit उपलब्ध क्षेत्र: " + String(d.homeZones).trim();
             mZone.style.display = "inline-block";
           } else { mZone.style.display = "none"; }
+        }
+        if (d.landingUrl && String(d.landingUrl).trim()) {
+          BASE_SHARE_URL = String(d.landingUrl).trim();
+          if (BASE_SHARE_URL.slice(-1) !== "/") BASE_SHARE_URL += "/";
+          syncWaHref();
         }
         if (d.shareText && String(d.shareText).trim()) {
           dynamicShareText = String(d.shareText).trim();
