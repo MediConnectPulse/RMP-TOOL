@@ -526,13 +526,30 @@
       </div>
       <div id="refFetchBox" style="display:none;margin-top:10px;padding:14px;background:#FFFBEB;border:1.5px solid #D97706;border-radius:14px;text-align:left;">
         <div id="rfLoginForm">
-          <div style="font-size:12px;font-weight:700;color:#78350F;margin-bottom:6px;">अपना बुकिंग वाला मोबाइल नंबर और Token नंबर डालें:</div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input type="tel" id="rfMob" maxlength="10" placeholder="मोबाइल (10 अंक)" style="flex:1.4;min-width:120px;padding:10px;border:1.5px solid #D97706;border-radius:8px;font-size:14px;">
-            <input type="tel" id="rfTok" maxlength="8" placeholder="Token# (जैसे 4)" style="flex:1;min-width:95px;padding:10px;border:1.5px solid #D97706;border-radius:8px;font-size:14px;">
-            <button type="button" id="rfBtn" onclick="fetchMyRef()" style="padding:10px 16px;min-height:42px;border:none;border-radius:8px;background:#78350F;color:#fff;font-weight:800;font-size:13px;cursor:pointer;">चेक करें</button>
+          <div style="display:flex;gap:6px;margin-bottom:10px;">
+            <button type="button" id="assocTabJoin" onclick="switchAssocTab('join')" style="flex:1;padding:8px 6px;border:1.5px solid #065F46;border-radius:8px;background:#065F46;color:#fff;font-size:12px;font-weight:800;cursor:pointer;">नए एसोसिएट बनें (Free)</button>
+            <button type="button" id="assocTabCheck" onclick="switchAssocTab('check')" style="flex:1;padding:8px 6px;border:1.5px solid #D97706;border-radius:8px;background:#fff;color:#78350F;font-size:12px;font-weight:800;cursor:pointer;">पहले से जुड़े हैं? (Check)</button>
           </div>
-          <div id="rfMsg" style="margin-top:8px;font-size:12px;font-weight:700;"></div>
+          <div id="assocJoinPane">
+            <div style="font-size:11.5px;font-weight:700;color:#065F46;margin-bottom:6px;line-height:1.4;">₹0 जॉइनिंग फ़ीस • बिना मरीज़ बने अपना Free रेफरल कोड पाएं। केवल वेरिफ़ाइड Paid बुकिंग पर ही कमीशन मिलता है।</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <input type="text" id="ajName" maxlength="60" placeholder="पूरा नाम*" style="padding:9px 10px;border:1.5px solid #065F46;border-radius:8px;font-size:13.5px;width:100%;">
+              <input type="tel" id="ajMob" maxlength="10" placeholder="मोबाइल (10 अंक)*" style="padding:9px 10px;border:1.5px solid #065F46;border-radius:8px;font-size:13.5px;width:100%;">
+              <input type="text" id="ajCity" maxlength="40" placeholder="शहर (जैसे Bhiwani)" style="padding:9px 10px;border:1.5px solid #065F46;border-radius:8px;font-size:13.5px;width:100%;">
+              <input type="text" id="ajUpi" maxlength="80" placeholder="UPI ID (वैकल्पिक)" style="padding:9px 10px;border:1.5px solid #065F46;border-radius:8px;font-size:13.5px;width:100%;">
+            </div>
+            <button type="button" id="ajBtn" onclick="joinAssociate()" style="margin-top:8px;width:100%;padding:10px 14px;min-height:42px;border:none;border-radius:8px;background:#065F46;color:#fff;font-weight:800;font-size:13px;cursor:pointer;">मेरा Free रेफरल कोड बनाएं</button>
+            <div id="ajMsg" style="margin-top:6px;font-size:12px;font-weight:700;"></div>
+          </div>
+          <div id="assocCheckPane" style="display:none;">
+            <div style="font-size:12px;font-weight:700;color:#78350F;margin-bottom:6px;">अपना मोबाइल नंबर और Token# (या Associate ID/Code) डालें:</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input type="tel" id="rfMob" maxlength="10" placeholder="मोबाइल (10 अंक)" style="flex:1.4;min-width:120px;padding:10px;border:1.5px solid #D97706;border-radius:8px;font-size:14px;">
+              <input type="text" id="rfTok" maxlength="20" placeholder="Token# / Code" style="flex:1;min-width:105px;padding:10px;border:1.5px solid #D97706;border-radius:8px;font-size:14px;">
+              <button type="button" id="rfBtn" onclick="fetchMyRef()" style="padding:10px 16px;min-height:42px;border:none;border-radius:8px;background:#78350F;color:#fff;font-weight:800;font-size:13px;cursor:pointer;">चेक करें</button>
+            </div>
+            <div id="rfMsg" style="margin-top:8px;font-size:12px;font-weight:700;"></div>
+          </div>
         </div>
         <div id="partnerPanel" style="display:none;margin-top:6px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
@@ -544,7 +561,7 @@
             <div style="font-size:11px;color:#6B7280;font-weight:700;">आपका Personal Referral Code</div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;flex-wrap:wrap;">
               <span id="ppCode" style="font-size:16px;font-weight:900;color:#064E3B;letter-spacing:0.5px;"></span>
-              <button type="button" onclick="copyPartnerLink()" style="background:#065F46;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer;">📋 Link कॉपी करें</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" onclick="copyPartnerLink()" style="background:#065F46;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer;">📋 Link कॉपी करें</button><button type="button" onclick="shareAssociateWa()" style="background:#16A34A;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer;">📲 WhatsApp शेयर</button></div>
             </div>
             <div id="ppLink" style="font-size:11px;color:#4B5563;word-break:break-all;margin-top:4px;"></div>
             <div id="ppCopyMsg" style="font-size:11px;color:#15803D;font-weight:700;margin-top:4px;"></div>
@@ -1031,7 +1048,7 @@
       if (login) login.style.display = "none";
       if (panel) panel.style.display = "block";
       var w = document.getElementById("ppWelcome");
-      if (w) w.textContent = "✅ नमस्ते " + (d.name || "पार्टनर") + " जी";
+      if (w) w.textContent = "✅ नमस्ते " + (d.name || "एसोसिएट") + " जी";
       var n = document.getElementById("ppNotice");
       if (n) {
         if (d.panelNotice) { n.textContent = "📢 " + d.panelNotice; n.style.display = "block"; }
@@ -1133,11 +1150,11 @@
     }
     function fetchMyRef() {
       var mob = (document.getElementById("rfMob").value || "").replace(/[^0-9]/g, "");
-      var tok = (document.getElementById("rfTok").value || "").replace(/[^0-9]/g, "");
+      var tok = (document.getElementById("rfTok").value || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
       var msg = document.getElementById("rfMsg");
       var btn = document.getElementById("rfBtn");
       if (mob.length !== 10) { msg.style.color = "#DC2626"; msg.innerText = "कृपया सही 10 अंकों का मोबाइल नंबर डालें।"; return; }
-      if (!tok) { msg.style.color = "#DC2626"; msg.innerText = "कृपया अपना Token नंबर भी डालें।"; return; }
+      if (!tok) { msg.style.color = "#DC2626"; msg.innerText = "कृपया अपना Token# या Associate Code भी डालें।"; return; }
       btn.disabled = true; btn.innerText = "जाँच..."; msg.innerText = "";
       fetch(WEB_APP_URL + "?api=ref&mob=" + encodeURIComponent(mob) + "&tok=" + encodeURIComponent(tok))
         .then(function(r) { return r.json(); })
@@ -1254,6 +1271,69 @@
         }, 2100);
       }
     })();
+  </script>
+  <script>
+    function switchAssocTab(mode){
+      var jTab = document.getElementById("assocTabJoin");
+      var cTab = document.getElementById("assocTabCheck");
+      var jPane = document.getElementById("assocJoinPane");
+      var cPane = document.getElementById("assocCheckPane");
+      if(mode === "check"){
+        jPane.style.display = "none"; cPane.style.display = "block";
+        cTab.style.background = "#78350F"; cTab.style.color = "#fff";
+        jTab.style.background = "#fff"; jTab.style.color = "#065F46";
+      } else {
+        jPane.style.display = "block"; cPane.style.display = "none";
+        jTab.style.background = "#065F46"; jTab.style.color = "#fff";
+        cTab.style.background = "#fff"; cTab.style.color = "#78350F";
+      }
+    }
+    function joinAssociate(){
+      var nm = (document.getElementById("ajName").value || "").trim();
+      var mb = (document.getElementById("ajMob").value || "").replace(/[^0-9]/g, "").slice(-10);
+      var ct = (document.getElementById("ajCity").value || "").trim();
+      var up = (document.getElementById("ajUpi").value || "").trim();
+      var msg = document.getElementById("ajMsg");
+      var btn = document.getElementById("ajBtn");
+      if(nm.length < 2){ msg.style.color="#B91C1C"; msg.textContent="कृपया अपना पूरा नाम लिखें।"; return; }
+      if(mb.length !== 10){ msg.style.color="#B91C1C"; msg.textContent="कृपया सही 10 अंकों का मोबाइल नंबर डालें।"; return; }
+      btn.disabled = true; btn.textContent = "कोड बन रहा है...";
+      msg.style.color = "#065F46"; msg.textContent = "";
+      var url = WEB_APP_URL + "?api=associate_join&name=" + encodeURIComponent(nm) + "&mob=" + encodeURIComponent(mb) + "&city=" + encodeURIComponent(ct) + "&upi=" + encodeURIComponent(up);
+      fetch(url)
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          btn.disabled = false; btn.textContent = "मेरा Free रेफरल कोड बनाएं";
+          if(d && d.status === "CONFIRMED"){
+            msg.textContent = "";
+            activeRefCode = d.myCode || "";
+            myOwnRefCode = d.myCode || "";
+            try { if (myOwnRefCode) localStorage.setItem("rmp_my_ref", myOwnRefCode); } catch(e) {}
+            renderPartnerPanel(d);
+            var sb = document.getElementById("shareWaBtn");
+            if (sb && activeRefCode) sb.innerText = "🎁 अपना Personal Link (" + activeRefCode + ") WhatsApp पर शेयर करें";
+            if (typeof syncWaHref === "function") syncWaHref();
+            if(d.alreadyRegistered){
+              var w = document.getElementById("ppWelcome");
+              if(w) w.textContent = "✅ आपका एसोसिएट कोड पहले से सक्रिय है — " + (d.name || "एसोसिएट") + " जी";
+            }
+          } else {
+            msg.style.color = "#B91C1C";
+            msg.textContent = (d && d.message) ? d.message : "कोड नहीं बन सका, कृपया दोबारा प्रयास करें।";
+          }
+        })
+        .catch(function(){
+          btn.disabled = false; btn.textContent = "मेरा Free रेफरल कोड बनाएं";
+          msg.style.color = "#B91C1C";
+          msg.textContent = "नेटवर्क समस्या। कृपया थोड़ी देर में पुनः प्रयास करें।";
+        });
+    }
+    function shareAssociateWa(){
+      var lnkEl = document.getElementById("ppLink");
+      var lnk = lnkEl ? (lnkEl.textContent || "").trim() : "https://rmpwellness.in/";
+      var txt = "🌿 *RMP Wellness — अनुभवी आयुर्वेदिक परामर्श*\nजोड़ों का दर्द, पाचन, श्वास, बवासीर व वजन प्रबंधन के लिए घर बैठे 1-on-1 फ़ोन कॉल सलाह लें।\n👉 अभी अपना स्लॉट बुक करें: " + lnk;
+      window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener,noreferrer");
+    }
   </script>
 </body>
 </html>
