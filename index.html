@@ -104,7 +104,7 @@
       transition: transform 0.12s ease, filter 0.15s ease;
     }
     .btn-share-pill:active, .btn-ref-pill:active, .btn-cb-pill:active { transform: scale(0.97); filter: brightness(0.96); }
-    .btn-cb-pill { background: #F0FDF4; color: #065F46; border: 1.5px solid #86EFAC; box-shadow: 0 2px 6px rgba(6, 95, 70, 0.06); }
+    .btn-cb-pill { background: transparent; color: #065F46; border: 1px dashed #6EE7B7; box-shadow: none; font-size: 13px; padding: 9px 16px; }
     .btn-share-pill { background: #FFFBEB; color: #78350F; border: 1.5px solid #D97706; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.10); }
     .btn-ref-pill { background: #FFFFFF; color: #78350F; border: 1.5px solid #F59E0B; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.08); }
     .pill-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
@@ -521,7 +521,7 @@
       </div>
       <hr class="sec-divider">
       <div class="pill-row">
-        <a id="shareWaBtn" class="btn-share-pill" href="https://wa.me/" target="_blank" rel="noopener noreferrer" onclick="return handleWaShare(event, this)">🎁 WhatsApp शेयर</a>
+        <a id="shareWaBtn" class="btn-share-pill" href="https://wa.me/" target="_blank" rel="noopener noreferrer" onclick="return handleWaShare(event, this)">📲 साइट शेयर करें</a>
         <span id="refToggleWrap"><button type="button" id="refToggleBtn" class="btn-ref-pill" onclick="toggleRefFetch()">🔗 Refer • कमाएं</button></span>
       </div>
       <div id="refFetchBox" style="display:none;margin-top:10px;padding:14px;background:#FFFBEB;border:1.5px solid #D97706;border-radius:14px;text-align:left;">
@@ -1027,17 +1027,27 @@
       var b = document.getElementById("freeCbToggleBtn");
       if (!d) return;
       var show = (d.style.display === "none");
-      if (show) ensureCbFormLoaded();
+      if (show) {
+        var rb = document.getElementById("refFetchBox");
+        if (rb) rb.style.display = "none";
+        ensureCbFormLoaded();
+      }
       d.style.display = show ? "block" : "none";
       if (b) b.textContent = show ? "▲ फ़्री कॉल-बैक फॉर्म बंद करें" : "पहले फ़्री में पूछना है? फ़्री कॉल-बैक फॉर्म भरें";
       if (show) d.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
     function toggleRefFetch() {
       var b = document.getElementById("refFetchBox");
-      if (b) {
-        b.style.display = (b.style.display === "none") ? "block" : "none";
-        if (b.style.display === "block") b.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (!b) return;
+      var show = (b.style.display === "none");
+      if (show) {
+        var cb = document.getElementById("freeCbDrawer");
+        var cbb = document.getElementById("freeCbToggleBtn");
+        if (cb) cb.style.display = "none";
+        if (cbb) cbb.textContent = "पहले फ़्री में पूछना है? फ़्री कॉल-बैक फॉर्म भरें";
       }
+      b.style.display = show ? "block" : "none";
+      if (show) b.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
     function escapeHtmlSafe(v) {
       return String(v == null ? "" : v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
